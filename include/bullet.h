@@ -2,13 +2,12 @@
 #define BULLET_H
 
 #include "raylib.h"
+#include "GameObject.h"
 
 typedef struct Bullet
 {
-    Vector2 position;
-    Vector2 size;
+    GameObject base;   // must stay first if you rely on casts
     float speed;
-    bool isActive;
 } Bullet;
 
 void   initBullet(Bullet *bullet, Vector2 spawnPos);

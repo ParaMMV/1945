@@ -2,8 +2,9 @@
 
 void initBullet(Bullet *bullet, Vector2 spawnPos)
 {
-    bullet->position = spawnPos;
-    bullet->size = (Vector2){20, 20};
+     GameObjectInit(&bullet->base, spawnPos, (Vector2){20, 20}, (Texture2D){0});
+    bullet->base.isActive = false;   // pooled bullets start inactive
+    bullet->base.tint = YELLOW;      // used by the no-texture fallback
     bullet->speed = 750.f;
 }
 
@@ -16,13 +17,13 @@ Bullet createBullet(Vector2 spawnPos)
 
 void UpdateBullet(Bullet *bullet, float delta)
 {
-    bullet->position.y -= bullet->speed * delta;
+    bullet->base.position.y -= bullet->speed * delta;
 
-    if (bullet->position.y + bullet->size.y < 0)
-    bullet->isActive = false;
+    if (bullet->base.position.y + bullet->base.size.y < 0)
+    bullet->base.isActive = false;
 }
 
 void DrawBullet(Bullet *bullet)
 {
-    DrawRectangleV(bullet->position, bullet->size, YELLOW);
+    GameObjectDraw(&bullet->base);
 }

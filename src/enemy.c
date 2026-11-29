@@ -2,13 +2,17 @@
 
 void initEnemy(Enemy *enemy)
 {
-    enemy->position = (Vector2){960, 0};
-    enemy->size = (Vector2){50, 50};
+     GameObjectInit(&enemy->base, (Vector2){400, 280}, (Vector2){50, 50}, (Texture2D){0});
+    // base.isActive is now true, base.tint is WHITE
+
+    enemy->base.position = (Vector2){960, 0};
+    enemy->base.size = (Vector2){50, 50};
     enemy->speed = 30.f;
-    enemy->shootingOffset =(Vector2){Vector2Scale(enemy->size, 0.3f).x,0};
+    enemy->shootingOffset =(Vector2){Vector2Scale(enemy->base.size, 0.3f).x,0};
     // for (int i = 0; i < MAX_BULLETS; i++)
     //     enemy->bullets[i] = createBullet(Vector2Add(enemy->position, enemy->shootingOffset));
-    enemy->isActive=true;
+    enemy->base.isActive=true;
+    enemy->base.tint= RED;
 }
 
 // void shootBullet(Enemy *enemy)
@@ -26,10 +30,10 @@ void initEnemy(Enemy *enemy)
 
 void UpdateEnemy(Enemy *enemy, float delta)
 {
-    enemy->position.y += enemy->speed * delta;
+    enemy->base.position.y += enemy->speed * delta;
 }
 
 void DrawEnemy(Enemy *enemy)
 {
-    DrawRectangleV(enemy->position, enemy->size, RED);
+    GameObjectDraw(&enemy->base);
 }

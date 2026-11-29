@@ -2,14 +2,14 @@
 #define PLAYER_H
 
 #include "raylib.h"
+#include "raymath.h"
+#include "GameObject.h"
 #include "bullet.h"
 #include "GameConfig.h"
-#include "raymath.h"
 
 typedef struct Player
 {
-    Vector2 position;
-    Vector2 size;
+    GameObject base;          // position, size, texture, isActive... (must stay first)
     Vector2 shootingOffset;
     float speed;
     float velocity;

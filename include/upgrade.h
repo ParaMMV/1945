@@ -2,15 +2,13 @@
 #define UPGRADE_H
 
 #include "raylib.h"
+#include "GameObject.h"
 
 typedef enum UpgradeType { UPGRADE_HEALTH, UPGRADE_FIRE_RATE } UpgradeType;
-
 typedef struct Upgrade
 {
-    Vector2 position;
-    Vector2 size;
+    GameObject base;
     UpgradeType type;
-    bool isActive;
 } Upgrade;
 
 #endif

@@ -1,9 +1,6 @@
 #include "collision.h"
-
-static Rectangle PlayerRect(const Player *p)   { return (Rectangle){ p->position.x, p->position.y, p->size.x, p->size.y }; }
-static Rectangle EnemyRect(const Enemy *e)     { return (Rectangle){ e->position.x, e->position.y, e->size.x, e->size.y }; }
-static Rectangle BulletRect(const Bullet *b)   { return (Rectangle){ b->position.x, b->position.y, b->size.x, b->size.y }; }
-static Rectangle UpgradeRect(const Upgrade *u) { return (Rectangle){ u->position.x, u->position.y, u->size.x, u->size.y }; }
+#include "GameObject.h"
+#include "GameConfig.h"   // MAX_BULLETS
 
 static void DamagePlayer(Player *player, int amount)
 {
@@ -12,53 +9,61 @@ static void DamagePlayer(Player *player, int amount)
     player->invulnTimer = 1.0f;              // 1 second of immunity
 }
 
-// 
-
- void HandleCollisions(Player *player,Enemy *enemies, int enemyCount, Upgrade *upgrades, int upgradeCount, Bullet *enemyBullets, int enemyBulletCount)
+void HandleCollisions(Player *player,
+                      Enemy enemies[], int enemyCount,
+                      Bullet enemyBullets[], int enemyBulletCount,
+                      Upgrade upgrades[], int upgradeCount)
 {
-    Rectangle playerRect = PlayerRect(player);
-
     // Player bullets vs enemies, and player bullets vs enemy bullets
     for (int i = 0; i < MAX_BULLETS; i++)
     {
         Bullet *pb = &player->bullets[i];
-        if (!pb->isActive) continue;
-        Rectangle pbRect = BulletRect(pb);
+        if (!pb->base.isActive) continue;
 
         for (int e = 0; e < enemyCount; e++)
         {
-            if (!enemies[e].isActive) continue;
-            if (CheckCollisionRecs(pbRect, EnemyRect(&enemies[e])))
+            if (GameObjectsCollide(&pb->base, &enemies[e].base))
             {
-                pb->isActive = false;      
-                enemies[e].isActive = false;
+                pb->base.isActive = false;
+                enemies[e].health--;
+                if (enemies[e].health <= 0)
+                    enemies[e].base.isActive = false;
                 break;   // this bullet is spent
             }
         }
-        if (!pb->isActive) continue;
+        if (!pb->base.isActive) continue;
 
         for (int b = 0; b < enemyBulletCount; b++)
         {
-            if (!enemyBullets[b].isActive) continue;
-            if (CheckCollisionRecs(pbRect, BulletRect(&enemyBullets[b])))
+            if (GameObjectsCollide(&pb->base, &enemyBullets[b].base))
             {
-                pb->isActive = false;
-                enemyBullets[b].isActive = false;
+                pb->base.isActive = false;
+                enemyBullets[b].base.isActive = false;
                 break;
             }
         }
     }
 
-    // Enemy bullets vs player
+    // Enemy bullets vs enemies (friendly fire) and vs player
     for (int b = 0; b < enemyBulletCount; b++)
     {
         Bullet *eb = &enemyBullets[b];
-        if (!eb->isActive) continue;
-        Rectangle ebRect = BulletRect(eb);
+        if (!eb->base.isActive) continue;
 
-        if (CheckCollisionRecs(ebRect, playerRect))
+        for (int e = 0; e < enemyCount; e++)
         {
-            eb->isActive = false;
+            if (GameObjectsCollide(&eb->base, &enemies[e].base))
+            {
+                eb->base.isActive = false;
+                enemies[e].base.isActive = false;   // or damage it instead
+                break;
+            }
+        }
+        if (!eb->base.isActive) continue;
+
+        if (GameObjectsCollide(&eb->base, &player->base))
+        {
+            eb->base.isActive = false;
             DamagePlayer(player, 1);
         }
     }
@@ -66,18 +71,19 @@ static void DamagePlayer(Player *player, int amount)
     // Enemies vs player
     for (int e = 0; e < enemyCount; e++)
     {
-        if (!enemies[e].isActive) continue;
-        if (CheckCollisionRecs(EnemyRect(&enemies[e]), playerRect))
-            DamagePlayer(player, 1);   // optionally also kill the enemy
+        if (GameObjectsCollide(&enemies[e].base, &player->base))
+        {
+            DamagePlayer(player, 1);
+            // enemies[e].base.isActive = false;   // optional: enemy dies on impact
+        }
     }
 
     // Upgrades vs player
     for (int u = 0; u < upgradeCount; u++)
     {
-        if (!upgrades[u].isActive) continue;
-        if (CheckCollisionRecs(UpgradeRect(&upgrades[u]), playerRect))
+        if (GameObjectsCollide(&upgrades[u].base, &player->base))
         {
-            upgrades[u].isActive = false;
+            upgrades[u].base.isActive = false;
             switch (upgrades[u].type)
             {
                 case UPGRADE_HEALTH:    player->health++; break;

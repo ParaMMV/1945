@@ -39,15 +39,15 @@ int main(void)
         UpdatePlayer(&player, delta);
         for (int i = 0; i < MAX_BULLETS; i++)
         {
-            if (player.bullets[i].isActive)
+            if (player.bullets[i].base.isActive)
                 UpdateBullet(&player.bullets[i], delta);
 
         }
 
-        if(enemies[0].isActive)
+        if(enemies[0].base.isActive)
         UpdateEnemy(&enemies[0], delta);
 
-        HandleCollisions(&player, enemies,1,upgrades, 1, enemyBullets,1);
+        HandleCollisions(&player, enemies,1,enemyBullets,1,upgrades, 1);
 
         //Drawing
         BeginDrawing();
@@ -55,11 +55,11 @@ int main(void)
             DrawPlayer(&player);
             for (int i = 0; i < MAX_BULLETS; i++)
             {
-                if (player.bullets[i].isActive)
+                if (player.bullets[i].base.isActive)
                     DrawBullet(&player.bullets[i]);
             }
 
-            if(enemies[0].isActive)
+            if(enemies[0].base.isActive)
             DrawEnemy(&enemies[0]);
         EndDrawing();
     }

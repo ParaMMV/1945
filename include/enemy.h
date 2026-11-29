@@ -6,15 +6,13 @@
 #include "GameConfig.h"
 #include "raymath.h"
 
+#include "GameObject.h"
 typedef struct Enemy
 {
-    Vector2 position;
-    Vector2 size;
+    GameObject base;
     float speed;
     int health;
-    bool isActive;
     Vector2 shootingOffset;
-    //add enemy bullet pool
 } Enemy;
 
 void initEnemy(Enemy *enemy);
