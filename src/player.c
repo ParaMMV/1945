@@ -2,9 +2,7 @@
 
 void initPlayer(Player *player)
 {
-    GameObjectInit(&player->base, (Vector2){400, 280}, (Vector2){50, 50}, (Texture2D){0});
-    // base.isActive is now true, base.tint is WHITE
-
+    GameObjectInit(&player->base, (Vector2){400, 280}, (Vector2){100, 100}, (Texture2D){0});
     player->speed = 300.f;
     player->velocity = 0;
     player->canShoot = true;
@@ -42,11 +40,11 @@ void UpdatePlayer(Player *player, float delta)
 
     if (IsKeyPressed(KEY_SPACE) && player->canShoot)
         shootBullet(player);
+
 }
 
 void DrawPlayer(Player *player)
 {
-    // Blink while invulnerable (visible on even 0.1s slices)
     if (player->invulnTimer > 0.f && ((int)(player->invulnTimer * 10) % 2 == 0))
         return;
 

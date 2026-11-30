@@ -16,6 +16,7 @@
     go->isActive     = true;
 }
 
+
 Rectangle GameObjectRect(const GameObject *go)
 {
     return (Rectangle){ go->position.x, go->position.y, go->size.x, go->size.y };
@@ -46,11 +47,12 @@ bool GameObjectsCollide(const GameObject *a, const GameObject *b)
 {
     if (!go->isActive) return;
 
-    if (go->texture.id == 0)   // no texture: draw a plain rectangle
+    if (go->texture.id == 0)   // debug
     {
         DrawRectanglePro(GameObjectRect(go), (Vector2){0, 0}, go->rotation, go->tint);
         return;
     }
+
 
     Rectangle src = go->source;
     if (src.width == 0 || src.height == 0)

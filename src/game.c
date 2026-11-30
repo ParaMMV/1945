@@ -8,18 +8,24 @@
 #include "GameConfig.h"
 #include "enemy.h"
 #include "collision.h"
+#include "atlas.h"
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Shooter");
     SetTargetFPS(GetMonitorRefreshRate(0));
 
     //init
+    //C:/GameDev/1945/bin/resources/Textures/atlas.png
+    Atlas atlas;
+    LoadAtlas(&atlas, "./bin/resources/Textures/atlas.png");
+    
     Player player = {0};
     initPlayer(&player);
+    GameObjectSetSprite(&player.base, &atlas, SPRITE_PLAYER);
 
     Enemy enemy = {0};
     initEnemy(&enemy);
-
+ 
     Enemy enemies[10] = {0};
     enemies[0]=enemy;
 
