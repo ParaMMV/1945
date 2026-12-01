@@ -6,10 +6,12 @@
 #include "GameObject.h"
 #include "bullet.h"
 #include "GameConfig.h"
+#include "Animator.h"
 
 typedef struct Player
 {
     GameObject base;          // position, size, texture, isActive... (must stay first)
+    Animator anim;
     Vector2 shootingOffset;
     float speed;
     float velocity;

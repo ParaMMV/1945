@@ -13,6 +13,9 @@ void initPlayer(Player *player)
 
     for (int i = 0; i < MAX_BULLETS; i++)
         player->bullets[i] = createBullet(Vector2Add(player->base.position, player->shootingOffset));
+
+    //AnimatorSetRow(&player->anim, 4,  400, 64, 64,2, 3, 1, true);
+    AnimatorSetRow(&player->anim, 4,  4, 32, 32,1, 8, 1, true);
 }
 
 void shootBullet(Player *player)
@@ -41,6 +44,7 @@ void UpdatePlayer(Player *player, float delta)
     if (IsKeyPressed(KEY_SPACE) && player->canShoot)
         shootBullet(player);
 
+    AnimatorUpdate(&player->anim, delta,&player->base.source);
 }
 
 void DrawPlayer(Player *player)

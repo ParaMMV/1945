@@ -21,7 +21,7 @@ int main(void)
     
     Player player = {0};
     initPlayer(&player);
-    GameObjectSetSprite(&player.base, &atlas, SPRITE_PLAYER);
+    GameObjectSetSprite(&player.base, &atlas, SPRITE_PLAYER2);
 
     Enemy enemy = {0};
     initEnemy(&enemy);
@@ -57,7 +57,7 @@ int main(void)
 
         //Drawing
         BeginDrawing();
-            ClearBackground(BLACK);
+            ClearBackground(GRAY);
             DrawPlayer(&player);
             for (int i = 0; i < MAX_BULLETS; i++)
             {
