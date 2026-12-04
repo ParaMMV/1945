@@ -57,7 +57,7 @@ int main(void)
 
         //Drawing
         BeginDrawing();
-            ClearBackground(GRAY);
+            ClearBackground(BLUE);
             DrawPlayer(&player);
             for (int i = 0; i < MAX_BULLETS; i++)
             {
