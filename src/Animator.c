@@ -11,16 +11,27 @@ void AnimatorSet(Animator *a, const Rectangle *frames, int count, float fps, boo
     AnimatorRestart(a);
 }
 
-void AnimatorSetRow(Animator *a, float startX, float y, float w, float h,
+void AnimatorSetRow(Animator *a, Rectangle *base,
                     float spacing, int count, float fps, bool loop)
 {
     Rectangle tmp[MAX_ANIM_FRAMES];
     if (count > MAX_ANIM_FRAMES) count = MAX_ANIM_FRAMES;
     for (int i = 0; i < count; i++)
-        tmp[i] = (Rectangle){ startX + i * (w + spacing), y, w, h };
+        tmp[i] = (Rectangle){ base->x + i * (base->width + spacing), base->y, base->width, base->height };
 
     AnimatorSet(a, tmp, count, fps, loop);
 }
+
+// void AnimatorSetRow(Animator *a, float startX, float y, float w, float h,
+//                     float spacing, int count, float fps, bool loop)
+// {
+//     Rectangle tmp[MAX_ANIM_FRAMES];
+//     if (count > MAX_ANIM_FRAMES) count = MAX_ANIM_FRAMES;
+//     for (int i = 0; i < count; i++)
+//         tmp[i] = (Rectangle){ startX + i * (w + spacing), y, w, h };
+
+//     AnimatorSet(a, tmp, count, fps, loop);
+// }
 
 void AnimatorRestart(Animator *a)
 {

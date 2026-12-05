@@ -7,6 +7,7 @@
 #include "bullet.h"
 #include "GameConfig.h"
 #include "Animator.h"
+#include "Atlas.h"
 
 typedef struct Player
 {
@@ -21,7 +22,7 @@ typedef struct Player
     float invulnTimer;
 } Player;
 
-void initPlayer(Player *player);
+void initPlayer(Player *player, Atlas *atlas);
 void UpdatePlayer(Player *player, float delta);
 void DrawPlayer(Player *player);
 void shootBullet(Player *player);

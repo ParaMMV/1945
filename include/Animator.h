@@ -18,7 +18,7 @@ typedef struct Animator
 } Animator;
 
 void AnimatorSet(Animator *a, const Rectangle *frames, int count, float fps, bool loop);
-void AnimatorSetRow(Animator *a, float startX, float y, float w, float h, float spacing, int count, float fps, bool loop);
+void AnimatorSetRow(Animator *a,  Rectangle *base, float spacing, int count, float fps, bool loop);
 void AnimatorRestart(Animator *a);
 void AnimatorUpdate(Animator *a, float delta, Rectangle *outSource);   // writes the current frame
 

@@ -15,13 +15,11 @@ int main(void)
     SetTargetFPS(GetMonitorRefreshRate(0));
 
     //init
-    //C:/GameDev/1945/bin/resources/Textures/atlas.png
     Atlas atlas;
     LoadAtlas(&atlas, "./bin/resources/Textures/atlas.png");
     
     Player player = {0};
-    initPlayer(&player);
-    GameObjectSetSprite(&player.base, &atlas, SPRITE_PLAYER2);
+    initPlayer(&player,&atlas);
 
     Enemy enemy = {0};
     initEnemy(&enemy);

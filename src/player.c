@@ -1,6 +1,6 @@
 #include "player.h"
 
-void initPlayer(Player *player)
+void initPlayer(Player *player, Atlas *atlas)
 {
     GameObjectInit(&player->base, (Vector2){400, 280}, (Vector2){100, 100}, (Texture2D){0});
     player->speed = 300.f;
@@ -9,12 +9,15 @@ void initPlayer(Player *player)
     player->health = 3;
     player->invulnTimer = 0.f;
 
+    GameObjectSetSprite(&player->base, atlas, SPRITE_PLAYER);
+
+
     player->shootingOffset = (Vector2){ Vector2Scale(player->base.size, 0.3f).x, 0 };
 
     for (int i = 0; i < MAX_BULLETS; i++)
         player->bullets[i] = createBullet(Vector2Add(player->base.position, player->shootingOffset));
 
-    AnimatorSetRow(&player->anim, 4,  400, 64, 64,2, 3, 1, true);
+    AnimatorSetRow(&player->anim, &player->base.source,2, 3, 1, true);
     //AnimatorSetRow(&player->anim, 4,  4, 32, 32,1, 8, 1, true);
 }
 
