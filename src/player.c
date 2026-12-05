@@ -17,7 +17,7 @@ void initPlayer(Player *player, Atlas *atlas)
     for (int i = 0; i < MAX_BULLETS; i++)
         player->bullets[i] = createBullet(Vector2Add(player->base.position, player->shootingOffset));
 
-    AnimatorSetRow(&player->anim, &player->base.source,2, 3, 1, true);
+    AnimatorSetRow(&player->anim, &player->base.source,2, 3, 16, true);
     //AnimatorSetRow(&player->anim, 4,  4, 32, 32,1, 8, 1, true);
 }
 

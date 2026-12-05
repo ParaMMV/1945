@@ -1,5 +1,3 @@
-
-#include "raylib.h"
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
@@ -9,6 +7,7 @@
 #include "enemy.h"
 #include "collision.h"
 #include "atlas.h"
+#include "Background.h"
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Shooter");
@@ -34,12 +33,17 @@ int main(void)
     Bullet enemyBullet= {0};
     Bullet enemyBullets[10]={0};
     enemyBullets[0]= enemyBullet;
+    
+    Background bg = {0};
+    BackgroundInit(&bg, atlas.texture,(Rectangle){ 269, 369, 30, 30 }, (Vector2){ 64, 64 }, 60.f);
+
 
     while (!WindowShouldClose())
     {
         float delta = GetFrameTime();
 
         //Update
+        BackgroundUpdate(&bg,delta);
         UpdatePlayer(&player, delta);
         for (int i = 0; i < MAX_BULLETS; i++)
         {
@@ -56,6 +60,7 @@ int main(void)
         //Drawing
         BeginDrawing();
             ClearBackground(BLUE);
+            BackgroundDraw(&bg, GetScreenWidth(), GetScreenHeight());
             DrawPlayer(&player);
             for (int i = 0; i < MAX_BULLETS; i++)
             {
