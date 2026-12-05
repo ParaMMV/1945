@@ -1,4 +1,4 @@
-#include "enemy.h"
+#include "entities/enemy.h"
 
 void initEnemy(Enemy *enemy)
 {

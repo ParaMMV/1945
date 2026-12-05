@@ -1,4 +1,4 @@
-#include "Animator.h"
+#include "helpers/Animator.h"
 #include "stdio.h"
 
 void AnimatorSet(Animator *a, const Rectangle *frames, int count, float fps, bool loop)

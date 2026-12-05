@@ -1,7 +1,7 @@
 #ifndef BACKGROUND_H
 #define BACKGROUND_H
 
-#include "raylib.h"
+#include "raylib/raylib.h"
 
 typedef struct Background
 {

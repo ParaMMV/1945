@@ -1,8 +1,8 @@
 #ifndef ATLAS_H
 #define ATLAS_H
 
-#include "raylib.h"
-#include "GameObject.h"
+#include "raylib/raylib.h"
+#include "entities/base/GameObject.h"
 
 typedef enum SpriteId
 {

@@ -1,9 +1,19 @@
 cmake_minimum_required(VERSION 4.0)
 project(1945 LANGUAGES C)
 
-file(GLOB_RECURSE SOURCES src/*.c)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/src/*.c"
+)
 add_executable(1945 ${SOURCES})
-target_include_directories(1945 PRIVATE include)
+
+file(GLOB_RECURSE INCLUDE_DIRS
+    "${CMAKE_SOURCE_DIR}/include/*"
+)
+
+target_include_directories(1945 PRIVATE
+    "${CMAKE_SOURCE_DIR}/include"
+    ${INCLUDE_DIRS}
+)
 
 target_link_directories(1945 PRIVATE lib)
 target_link_libraries(1945 PRIVATE raylibdll)

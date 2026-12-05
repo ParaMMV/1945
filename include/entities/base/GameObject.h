@@ -1,7 +1,7 @@
 #ifndef GAMEOBJECT_H
 #define GAMEOBJECT_H
 
-#include "raylib.h"
+#include "raylib/raylib.h"
 #include <stdbool.h>
 
 typedef struct GameObject

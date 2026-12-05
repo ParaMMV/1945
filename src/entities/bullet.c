@@ -1,4 +1,4 @@
-#include "bullet.h"
+#include "entities/bullet.h"
 
 void initBullet(Bullet *bullet, Vector2 spawnPos)
 {

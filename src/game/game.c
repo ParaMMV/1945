@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
-#include "raylib.h"
-#include "player.h"
-#include "GameConfig.h"
-#include "enemy.h"
-#include "collision.h"
-#include "atlas.h"
-#include "Background.h"
+#include "raylib/raylib.h"
+#include "entities/player.h"
+#include "game/GameConfig.h"
+#include "entities/enemy.h"
+#include "entities/base/collision.h"
+#include "helpers/atlas.h"
+#include "game/Background.h"
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Shooter");

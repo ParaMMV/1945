@@ -1,6 +1,6 @@
 
-#include "raylib.h"
-#include "GameObject.h"
+#include "raylib/raylib.h"
+#include "entities/base/GameObject.h"
 
 // Sets sensible defaults: active, white tint, no rotation, hitbox = size
  void GameObjectInit(GameObject *go, Vector2 position, Vector2 size, Texture2D texture)

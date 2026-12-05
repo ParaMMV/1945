@@ -1,6 +1,6 @@
-#include "collision.h"
-#include "GameObject.h"
-#include "GameConfig.h"   // MAX_BULLETS
+#include "entities/base/collision.h"
+#include "entities/base/GameObject.h"
+#include "game/GameConfig.h"   // MAX_BULLETS
 
 static void DamagePlayer(Player *player, int amount)
 {

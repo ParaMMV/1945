@@ -1,4 +1,4 @@
-#include "atlas.h"
+#include "helpers/atlas.h"
 
 void LoadAtlas(Atlas *atlas, const char *path)
 {

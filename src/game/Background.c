@@ -1,4 +1,4 @@
-#include "background.h"
+#include "game/Background.h"
 #include <math.h>
 
 void BackgroundInit(Background *bg, Texture2D texture, Rectangle tile,

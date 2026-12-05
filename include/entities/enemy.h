@@ -1,12 +1,11 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
-#include "raylib.h"
-#include "bullet.h"
-#include "GameConfig.h"
-#include "raymath.h"
-
-#include "GameObject.h"
+#include "raylib/raylib.h"
+#include "entities/bullet.h"
+#include "game/GameConfig.h"
+#include "raylib/raymath.h"
+#include "entities/base/GameObject.h"
 typedef struct Enemy
 {
     GameObject base;

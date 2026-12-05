@@ -1,4 +1,4 @@
-#include "player.h"
+#include "entities/player.h"
 
 void initPlayer(Player *player, Atlas *atlas)
 {

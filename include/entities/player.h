@@ -1,13 +1,13 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-#include "raylib.h"
-#include "raymath.h"
-#include "GameObject.h"
-#include "bullet.h"
-#include "GameConfig.h"
-#include "Animator.h"
-#include "Atlas.h"
+#include "raylib/raylib.h"
+#include "raylib/raymath.h"
+#include "entities/base/GameObject.h"
+#include "entities/bullet.h"
+#include "game/GameConfig.h"
+#include "helpers/Animator.h"
+#include "helpers/atlas.h"
 
 typedef struct Player
 {

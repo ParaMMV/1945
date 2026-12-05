@@ -1,8 +1,8 @@
 #ifndef BULLET_H
 #define BULLET_H
 
-#include "raylib.h"
-#include "GameObject.h"
+#include "raylib/raylib.h"
+#include "entities/base/GameObject.h"
 
 typedef struct Bullet
 {

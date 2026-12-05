@@ -1,7 +1,7 @@
 #ifndef ANIMATOR_H
 #define ANIMATOR_H
 
-#include "raylib.h"
+#include "raylib/raylib.h"
 #include <stdbool.h>
 
 #define MAX_ANIM_FRAMES 16
