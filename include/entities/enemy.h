@@ -5,17 +5,21 @@
 #include "entities/bullet.h"
 #include "game/GameConfig.h"
 #include "raylib/raymath.h"
+#include "entities/bullet.h"
+#include "entities/pools/bulletPool.h"
 #include "entities/base/GameObject.h"
+#include "helpers/Animator.h"
+#include "helpers/atlas.h"
 typedef struct Enemy
 {
     GameObject base;
     float speed;
-    int health;
     Vector2 shootingOffset;
+    Animator anim;
 } Enemy;
 
-void initEnemy(Enemy *enemy);
-void UpdateEnemy(Enemy *enemy, float delta);
+void initEnemy(Enemy *enemy, Atlas *atlas, Vector2 pos);
+void UpdateEnemy(Enemy *enemy, BulletPool* pool, float delta);
 void DrawEnemy(Enemy *enemy);
-// void shootBullet(Enemy *enemy);
+void shootBullet(Enemy *enemy, BulletPool *pool);
 #endif

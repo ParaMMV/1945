@@ -12,12 +12,7 @@ static void DamagePlayer(Player *player, int amount)
     player->invulnTimer = 1.0f;
 }
 
-void HandleCollisions(
-    Player *player,
-    Enemy enemies[], int enemyCount,
-    BulletPool *playerBulletPool,
-    BulletPool *enemyBulletPool,
-    Upgrade upgrades[], int upgradeCount)
+void HandleCollisions( Player *player, Enemy enemies[], int enemyCount, BulletPool *playerBulletPool, BulletPool *enemyBulletPool, Upgrade upgrades[], int upgradeCount)
 {
     // Player bullets vs enemies and enemy bullets
     for (int i = 0; i < MAX_BULLETS; i++)
@@ -37,9 +32,6 @@ void HandleCollisions(
             {
                 ReleaseBullet(playerBulletPool, pb);
 
-                enemies[e].health--;
-
-                if (enemies[e].health <= 0)
                     enemies[e].base.isActive = false;
 
                 break;

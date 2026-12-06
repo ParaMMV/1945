@@ -8,7 +8,7 @@ void InitGame(Game *game)
 
     initPlayer(&game->player, &game->atlas);
 
-    initEnemy(&game->enemies[0]);
+    initEnemy(&game->enemies[0],&game->atlas, (Vector2){960, 0});
 
     BulletPool enemyBulletPool;
     BulletPool playerBulletPool;
@@ -28,7 +28,7 @@ void InitGame(Game *game)
 void UpdateGame(Game *game, float delta)
 {
     // Background
-    UpdateBackground(&game->background, delta, GetScreenWidth(), GetScreenHeight());
+    UpdateBackground(&game->background, delta);
 
     // Player
     UpdatePlayer(&game->player, &game->playerBulletPool, delta);
@@ -40,7 +40,7 @@ void UpdateGame(Game *game, float delta)
     for (int i = 0; i < 10; i++)
     {
         if (game->enemies[i].base.isActive)
-            UpdateEnemy(&game->enemies[i], delta);
+            UpdateEnemy(&game->enemies[i], &game->enemyBulletPool,delta);
     }
 
     // Collisions
@@ -59,11 +59,7 @@ void DrawGame(Game *game)
 {
     ClearBackground(BLUE);
 
-    DrawBackground(
-        &game->background,
-        GetScreenWidth(),
-        GetScreenHeight()
-    );
+    DrawBackground(&game->background);
 
     DrawPlayer(&game->player);
 

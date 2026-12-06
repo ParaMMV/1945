@@ -1,8 +1,4 @@
 #include "game/Background.h"
-#include <math.h>
-#include <stdlib.h>
-
-static void SpawnIsland(Background *bg, int screenWidth);
 
 void InitBackground(Background *bg, Texture2D texture, Rectangle tile,
                     Vector2 tileSize, float scrollSpeed)
@@ -30,7 +26,7 @@ void SetIslands(Background *bg, float scale, float speedFactor, float spawnInter
     bg->spawnTimer = 0.f;
 }
 
-static void SpawnIsland(Background *bg, int screenWidth)
+static void SpawnIsland(Background *bg)
 {
     GameObject *go = malloc(sizeof *go);
     if (!go) { TraceLog(LOG_ERROR, "island alloc failed"); return; }
@@ -38,16 +34,16 @@ static void SpawnIsland(Background *bg, int screenWidth)
     Rectangle src = ISLAND_SOURCES[GetRandomValue(0, ISLAND_TYPES - 1)];
     Vector2 size = { src.width * bg->islandScale, src.height * bg->islandScale };
 
-    int maxX = screenWidth - (int)size.x;
+    int maxX = SCREEN_WIDTH - (int)size.x;
     if (maxX < 0) maxX = 0;
-    Vector2 pos = { (float)GetRandomValue(0, maxX), -size.y };   // just above the screen
+    Vector2 pos = { (float)GetRandomValue(0, maxX), -size.y };
 
     GameObjectInit(go, pos, size, bg->texture);
     go->source = src;
     aiv_list_add(&bg->islands, go);
 }
 
-void UpdateBackground(Background *bg, float delta, int screenWidth, int screenHeight)
+void UpdateBackground(Background *bg, float delta)
 {
     bg->offset = fmodf(bg->offset + bg->scrollSpeed * delta, bg->tileSize.y);
 
@@ -55,7 +51,7 @@ void UpdateBackground(Background *bg, float delta, int screenWidth, int screenHe
     if (bg->spawnTimer >= bg->spawnInterval)
     {
         bg->spawnTimer = 0.f;
-        SpawnIsland(bg, screenWidth);
+        SpawnIsland(bg);
     }
 
     // move every island and remove the ones that left the screen, in one pass
@@ -68,7 +64,7 @@ void UpdateBackground(Background *bg, float delta, int screenWidth, int screenHe
         go->position.y += speed * delta;
 
         aiv_list_node_t *next = n->next;       // save before a possible removal
-        if (go->position.y > screenHeight)
+        if (go->position.y > SCREEN_HEIGHT)
             free(aiv_list_remove_after(&bg->islands, prev));   // prev stays the same
         else
             prev = n;
@@ -76,12 +72,12 @@ void UpdateBackground(Background *bg, float delta, int screenWidth, int screenHe
     }
 }
 
-void DrawBackground(const Background *bg, int screenWidth, int screenHeight)
+void DrawBackground(const Background *bg)
 {
     // water tiles; start one tile above the screen so the scroll never shows a gap
-    for (float y = bg->offset - bg->tileSize.y; y < screenHeight; y += bg->tileSize.y)
+    for (float y = bg->offset - bg->tileSize.y; y < SCREEN_HEIGHT; y += bg->tileSize.y)
     {
-        for (float x = 0; x < screenWidth; x += bg->tileSize.x)
+        for (float x = 0; x < SCREEN_WIDTH; x += bg->tileSize.x)
         {
             Rectangle dst = { x, floorf(y), bg->tileSize.x, bg->tileSize.y };
             DrawTexturePro(bg->texture, bg->tile, dst, (Vector2){0, 0}, 0.f, WHITE);

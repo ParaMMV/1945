@@ -5,6 +5,8 @@
 #include "entities/base/GameObject.h"
 #include "game/GameConfig.h"
 #include "helpers/collections/aiv_list.h"
+#include <math.h>
+#include <stdlib.h>
 
 #define ISLAND_TYPES 3
 
@@ -34,8 +36,8 @@ typedef struct Background
 
 void InitBackground(Background *bg, Texture2D texture, Rectangle tile,
                     Vector2 tileSize, float scrollSpeed);
-void UpdateBackground(Background *bg, float delta, int screenWidth, int screenHeight);
-void DrawBackground(const Background *bg, int screenWidth, int screenHeight);
+void UpdateBackground(Background *bg, float delta);
+void DrawBackground(const Background *bg);
 void SetIslands(Background *bg, float scale, float speedFactor, float spawnInterval);
 void UnloadBackground(Background *bg);
 

@@ -8,7 +8,7 @@ void LoadAtlas(Atlas *atlas, const char *path)
     //border between frames is one pixel
     atlas->regions[SPRITE_PLAYER]            = (Rectangle){ 4,  400, 64, 64 };
     atlas->regions[SPRITE_BULLET]            = (Rectangle){  64,  0, 16, 16 };
-    atlas->regions[SPRITE_ENEMY]             = (Rectangle){  80,  0, 48, 48 };
+    atlas->regions[SPRITE_ENEMY]             = (Rectangle){  4, 466, 31, 31};
     atlas->regions[SPRITE_UPGRADE_HEALTH]    = (Rectangle){ 128,  0, 32, 32 };
     atlas->regions[SPRITE_UPGRADE_FIRE_RATE] = (Rectangle){ 160,  0, 32, 32 };
 }
