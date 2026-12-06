@@ -4,7 +4,6 @@ void initPlayer(Player *player, Atlas *atlas)
 {
     GameObjectInit(&player->base, (Vector2){400, 280}, (Vector2){100, 100}, (Texture2D){0});
     player->speed = 300.f;
-    player->velocity = 0;
     player->canShoot = true;
     player->health = 3;
     player->invulnTimer = 0.f;
@@ -14,27 +13,16 @@ void initPlayer(Player *player, Atlas *atlas)
 
     player->shootingOffset = (Vector2){ Vector2Scale(player->base.size, 0.3f).x, 0 };
 
-    for (int i = 0; i < MAX_BULLETS; i++)
-        player->bullets[i] = createBullet(Vector2Add(player->base.position, player->shootingOffset));
-
     AnimatorSetRow(&player->anim, &player->base.source,2, 3, 16, true);
-    //AnimatorSetRow(&player->anim, 4,  4, 32, 32,1, 8, 1, true);
 }
 
-void shootBullet(Player *player)
+void shootBullet(Player *player, BulletPool *pool)
 {
-    for (int i = 0; i < MAX_BULLETS; i++)
-    {
-        if (!player->bullets[i].base.isActive)
-        {
-            player->bullets[i].base.position = Vector2Add(player->base.position, player->shootingOffset);
-            player->bullets[i].base.isActive = true;
-            return;
-        }
-    }
+    Vector2 spawnPosition = Vector2Add(player->base.position,player->shootingOffset);
+    GetBullet(pool, spawnPosition);
 }
 
-void UpdatePlayer(Player *player, float delta)
+void UpdatePlayer(Player *player, BulletPool *pool, float delta)
 {
     if (IsKeyDown(KEY_LEFT))  player->base.position.x -= player->speed * delta;
     if (IsKeyDown(KEY_RIGHT)) player->base.position.x += player->speed * delta;
@@ -45,7 +33,7 @@ void UpdatePlayer(Player *player, float delta)
         player->invulnTimer -= delta;
 
     if (IsKeyPressed(KEY_SPACE) && player->canShoot)
-        shootBullet(player);
+        shootBullet(player, pool);
 
     AnimatorUpdate(&player->anim, delta,&player->base.source);
 }

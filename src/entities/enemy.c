@@ -15,19 +15,6 @@ void initEnemy(Enemy *enemy)
     enemy->base.tint= RED;
 }
 
-// void shootBullet(Enemy *enemy)
-// {
-//     for (int i = 0; i < MAX_BULLETS; i++)
-//     {
-//         if (!enemy->bullets[i].isActive)
-//         {
-//             enemy->bullets[i].position = Vector2Add(enemy->position, enemy->shootingOffset);
-//             enemy->bullets[i].isActive = true;
-//             return;
-//         }
-//     }
-// }
-
 void UpdateEnemy(Enemy *enemy, float delta)
 {
     enemy->base.position.y += enemy->speed * delta;

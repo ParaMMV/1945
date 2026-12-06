@@ -1,78 +1,116 @@
-#include <stdio.h>
-#include <math.h>
-#include <stdlib.h>
+#include "game/game.h"
+
+void InitGame(Game *game)
+{
+    *game = (Game){0};
+
+    LoadAtlas(&game->atlas, "./bin/resources/Textures/atlas.png");
+
+    initPlayer(&game->player, &game->atlas);
+
+    initEnemy(&game->enemies[0]);
+
+    BulletPool enemyBulletPool;
+    BulletPool playerBulletPool;
+
+    InitBulletPool(&game->playerBulletPool);
+    InitBulletPool(&game->enemyBulletPool);
+
+    BackgroundInit(
+        &game->background,
+        game->atlas.texture,
+        (Rectangle){269, 369, 30, 30},
+        (Vector2){64, 64},
+        60.f
+    );
+}
+
+void UpdateGame(Game *game, float delta)
+{
+    // Background
+    BackgroundUpdate(&game->background, delta);
+
+    // Player
+    UpdatePlayer(&game->player, &game->playerBulletPool, delta);
+
+    UpdateBulletPool(&game->playerBulletPool, delta);
+    UpdateBulletPool(&game->enemyBulletPool, delta);
+
+    // Enemies
+    for (int i = 0; i < 10; i++)
+    {
+        if (game->enemies[i].base.isActive)
+            UpdateEnemy(&game->enemies[i], delta);
+    }
+
+    // Collisions
+    HandleCollisions(
+        &game->player,
+        game->enemies,
+        10,
+        game->enemyBullets,
+        10,
+        game->upgrades,
+        10
+    );
+}
+
+void DrawGame(Game *game)
+{
+    ClearBackground(BLUE);
+
+    BackgroundDraw(
+        &game->background,
+        GetScreenWidth(),
+        GetScreenHeight()
+    );
+
+    DrawPlayer(&game->player);
+
+    DrawBulletPool(&game->playerBulletPool);
+    DrawBulletPool(&game->enemyBulletPool);
+
+    // Enemies
+    for (int i = 0; i < 10; i++)
+    {
+        if (game->enemies[i].base.isActive)
+            DrawEnemy(&game->enemies[i]);
+    }
+}
+
+// void UnloadGame(Game *game)
+// {
+//     UnloadAtlas(&game->atlas);
+// }
+
+
 #include "raylib/raylib.h"
-#include "entities/player.h"
+#include "game/Game.h"
 #include "game/GameConfig.h"
-#include "entities/enemy.h"
-#include "entities/base/collision.h"
-#include "helpers/atlas.h"
-#include "game/Background.h"
+
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Shooter");
     SetTargetFPS(GetMonitorRefreshRate(0));
 
-    //init
-    Atlas atlas;
-    LoadAtlas(&atlas, "./bin/resources/Textures/atlas.png");
-    
-    Player player = {0};
-    initPlayer(&player,&atlas);
+    Game game = {0};
 
-    Enemy enemy = {0};
-    initEnemy(&enemy);
- 
-    Enemy enemies[10] = {0};
-    enemies[0]=enemy;
-
-    Upgrade upgrades[10]= {0};
-    Upgrade upgrade = {0};
-    upgrades[0]=upgrade;
-
-    Bullet enemyBullet= {0};
-    Bullet enemyBullets[10]={0};
-    enemyBullets[0]= enemyBullet;
-    
-    Background bg = {0};
-    BackgroundInit(&bg, atlas.texture,(Rectangle){ 269, 369, 30, 30 }, (Vector2){ 64, 64 }, 60.f);
-
+    InitGame(&game);
 
     while (!WindowShouldClose())
     {
         float delta = GetFrameTime();
 
-        //Update
-        BackgroundUpdate(&bg,delta);
-        UpdatePlayer(&player, delta);
-        for (int i = 0; i < MAX_BULLETS; i++)
-        {
-            if (player.bullets[i].base.isActive)
-                UpdateBullet(&player.bullets[i], delta);
+        UpdateGame(&game, delta);
 
-        }
-
-        if(enemies[0].base.isActive)
-        UpdateEnemy(&enemies[0], delta);
-
-        HandleCollisions(&player, enemies,1,enemyBullets,1,upgrades, 1);
-
-        //Drawing
         BeginDrawing();
-            ClearBackground(BLUE);
-            BackgroundDraw(&bg, GetScreenWidth(), GetScreenHeight());
-            DrawPlayer(&player);
-            for (int i = 0; i < MAX_BULLETS; i++)
-            {
-                if (player.bullets[i].base.isActive)
-                    DrawBullet(&player.bullets[i]);
-            }
-
-            if(enemies[0].base.isActive)
-            DrawEnemy(&enemies[0]);
+            DrawGame(&game);
         EndDrawing();
     }
 
+    // UnloadGame(&game);
+
     CloseWindow();
+
     return 0;
 }

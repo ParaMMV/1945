@@ -5,26 +5,26 @@
 #include "raylib/raymath.h"
 #include "entities/base/GameObject.h"
 #include "entities/bullet.h"
+#include "entities/pools/bulletPool.h"
 #include "game/GameConfig.h"
 #include "helpers/Animator.h"
 #include "helpers/atlas.h"
 
 typedef struct Player
 {
-    GameObject base;          // position, size, texture, isActive... (must stay first)
-    Animator anim;
-    Vector2 shootingOffset;
+    GameObject base;
     float speed;
-    float velocity;
+    Vector2 velocity;
     bool canShoot;
-    Bullet bullets[MAX_BULLETS];
     int health;
     float invulnTimer;
+    Vector2 shootingOffset;
+    Animator anim;
 } Player;
 
 void initPlayer(Player *player, Atlas *atlas);
-void UpdatePlayer(Player *player, float delta);
+void UpdatePlayer(Player *player, BulletPool* pool, float delta);
 void DrawPlayer(Player *player);
-void shootBullet(Player *player);
+void shootBullet(Player *player, BulletPool *pool);
 
 #endif

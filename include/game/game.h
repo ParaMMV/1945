@@ -1,0 +1,40 @@
+#ifndef GAME_H
+#define GAME_H
+
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include "raylib/raylib.h"
+#include "entities/player.h"
+#include "game/GameConfig.h"
+#include "entities/enemy.h"
+#include "entities/base/collision.h"
+#include "entities/pools/bulletPool.h"
+#include "helpers/atlas.h"
+#include "game/Background.h"
+
+typedef struct Game
+{
+    Atlas atlas;
+
+    Player player;
+
+    Enemy enemies[10];
+    Upgrade upgrades[10];
+    Bullet enemyBullets[10];
+
+    BulletPool enemyBulletPool;
+    BulletPool playerBulletPool;
+
+    Background background;
+    
+
+
+} Game;
+
+void InitGame(Game *game);
+void UpdateGame(Game *game, float delta);
+void DrawGame(Game *game);
+void UnloadGame(Game *game);
+
+#endif
