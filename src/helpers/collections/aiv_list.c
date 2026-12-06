@@ -22,6 +22,21 @@ void aiv_list_add(aiv_list_t* list, void* item) {
     }
 }
 
+void* aiv_list_remove_after(aiv_list_t* list, aiv_list_node_t* prev)
+{
+    aiv_list_node_t* node = prev ? prev->next : list->head;
+    if (!node) return NULL;
+
+    if (prev) prev->next = node->next;
+    else      list->head = node->next;
+
+    if (list->tail == node) list->tail = prev;   // removed the last one (prev may be NULL)
+
+    void* data = node->data;
+    free(node);
+    return data;
+}
+
 bool aiv_list_is_empty(aiv_list_t* list) {
     return list->head == NULL;
 }

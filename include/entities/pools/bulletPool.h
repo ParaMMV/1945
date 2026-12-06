@@ -3,8 +3,7 @@
 
 #include "entities/bullet.h"
 #include "helpers/collections/aiv_queue.h"
-
-#define MAX_BULLETS 100
+#include "game/GameConfig.h"
 
 typedef struct BulletPool
 {

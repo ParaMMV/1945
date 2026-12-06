@@ -16,7 +16,7 @@ void InitGame(Game *game)
     InitBulletPool(&game->playerBulletPool);
     InitBulletPool(&game->enemyBulletPool);
 
-    BackgroundInit(
+    InitBackground(
         &game->background,
         game->atlas.texture,
         (Rectangle){269, 369, 30, 30},
@@ -28,7 +28,7 @@ void InitGame(Game *game)
 void UpdateGame(Game *game, float delta)
 {
     // Background
-    BackgroundUpdate(&game->background, delta);
+    UpdateBackground(&game->background, delta, GetScreenWidth(), GetScreenHeight());
 
     // Player
     UpdatePlayer(&game->player, &game->playerBulletPool, delta);
@@ -45,21 +45,21 @@ void UpdateGame(Game *game, float delta)
 
     // Collisions
     HandleCollisions(
-        &game->player,
-        game->enemies,
-        10,
-        game->enemyBullets,
-        10,
-        game->upgrades,
-        10
-    );
+    &game->player,
+    game->enemies,
+    MAX_ENEMIES,
+    &game->playerBulletPool,
+    &game->enemyBulletPool,
+    game->upgrades,
+    MAX_UPGRADES
+);
 }
 
 void DrawGame(Game *game)
 {
     ClearBackground(BLUE);
 
-    BackgroundDraw(
+    DrawBackground(
         &game->background,
         GetScreenWidth(),
         GetScreenHeight()
