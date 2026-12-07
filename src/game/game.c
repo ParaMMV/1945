@@ -8,13 +8,15 @@ void InitGame(Game *game)
 
     initPlayer(&game->player, &game->atlas);
 
-    initEnemy(&game->enemies[0],&game->atlas, (Vector2){960, 0});
-
-    BulletPool enemyBulletPool;
-    BulletPool playerBulletPool;
-
     InitBulletPool(&game->playerBulletPool);
+    
     InitBulletPool(&game->enemyBulletPool);
+    InitEnemyPool(&game->enemyPool, &game->atlas);
+
+    InitSpawner(&game->enemySpawner, &game->enemyPool, SpawnEnemyFn,
+            game->enemyPool.enemies[0].base.size,
+            2.0f,        // seconds between spawns
+            1, 20.f);    // row of 3, 20 px apart
 
     InitBackground(
         &game->background,
@@ -33,26 +35,20 @@ void UpdateGame(Game *game, float delta)
     // Player
     UpdatePlayer(&game->player, &game->playerBulletPool, delta);
 
+    // Enemies
+    UpdateEnemyPool(&game->enemyPool, &game->enemyBulletPool, delta);
+
+    // Bullets
     UpdateBulletPool(&game->playerBulletPool, delta);
     UpdateBulletPool(&game->enemyBulletPool, delta);
 
-    // Enemies
-    for (int i = 0; i < 10; i++)
-    {
-        if (game->enemies[i].base.isActive)
-            UpdateEnemy(&game->enemies[i], &game->enemyBulletPool,delta);
-    }
+    UpdateSpawner(&game->enemySpawner,   delta);
+    //UpdateSpawner(&game->upgradeSpawner, delta);
+
+
 
     // Collisions
-    HandleCollisions(
-    &game->player,
-    game->enemies,
-    MAX_ENEMIES,
-    &game->playerBulletPool,
-    &game->enemyBulletPool,
-    game->upgrades,
-    MAX_UPGRADES
-);
+    HandleCollisions(&game->player,&game->enemyPool,&game->playerBulletPool,&game->enemyBulletPool,game->upgrades,MAX_UPGRADES);
 }
 
 void DrawGame(Game *game)
@@ -62,27 +58,16 @@ void DrawGame(Game *game)
     DrawBackground(&game->background);
 
     DrawPlayer(&game->player);
+    DrawEnemyPool(&game->enemyPool);
 
     DrawBulletPool(&game->playerBulletPool);
     DrawBulletPool(&game->enemyBulletPool);
-
-    // Enemies
-    for (int i = 0; i < 10; i++)
-    {
-        if (game->enemies[i].base.isActive)
-            DrawEnemy(&game->enemies[i]);
-    }
 }
 
 // void UnloadGame(Game *game)
 // {
 //     UnloadAtlas(&game->atlas);
 // }
-
-
-#include "raylib/raylib.h"
-#include "game/Game.h"
-#include "game/GameConfig.h"
 
 int main(void)
 {

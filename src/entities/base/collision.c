@@ -12,7 +12,7 @@ static void DamagePlayer(Player *player, int amount)
     player->invulnTimer = 1.0f;
 }
 
-void HandleCollisions( Player *player, Enemy enemies[], int enemyCount, BulletPool *playerBulletPool, BulletPool *enemyBulletPool, Upgrade upgrades[], int upgradeCount)
+void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool, Upgrade upgrades[], int upgradeCount)
 {
     // Player bullets vs enemies and enemy bullets
     for (int i = 0; i < MAX_BULLETS; i++)
@@ -23,17 +23,15 @@ void HandleCollisions( Player *player, Enemy enemies[], int enemyCount, BulletPo
             continue;
 
         // Player bullets vs enemies
-        for (int e = 0; e < enemyCount; e++)
+        for (int e = 0; e < MAX_ENEMIES; e++)
         {
-            if (!enemies[e].base.isActive)
+            if (!enemiesPool->enemies[e].base.isActive)
                 continue;
 
-            if (GameObjectsCollide(&pb->base, &enemies[e].base))
+            if (GameObjectsCollide(&pb->base,&enemiesPool->enemies[e].base))
             {
                 ReleaseBullet(playerBulletPool, pb);
-
-                    enemies[e].base.isActive = false;
-
+                ReleaseEnemy(enemiesPool,&enemiesPool->enemies[e]);
                 break;
             }
         }
@@ -74,12 +72,12 @@ void HandleCollisions( Player *player, Enemy enemies[], int enemyCount, BulletPo
     }
 
     // Enemies vs player
-    for (int e = 0; e < enemyCount; e++)
+    for (int e = 0; e < MAX_ENEMIES; e++)
     {
-        if (!enemies[e].base.isActive)
+        if (!enemiesPool->enemies[e].base.isActive)
             continue;
 
-        if (GameObjectsCollide(&enemies[e].base, &player->base))
+        if (GameObjectsCollide(&enemiesPool->enemies[e].base, &player->base))
         {
             DamagePlayer(player, 1);
         }

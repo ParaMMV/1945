@@ -10,8 +10,10 @@
 #include "entities/enemy.h"
 #include "entities/base/collision.h"
 #include "entities/pools/bulletPool.h"
+#include "entities/pools/enemyPool.h"
 #include "helpers/atlas.h"
 #include "game/Background.h"
+#include "entities/Spawner/spawner.h"
 
 typedef struct Game
 {
@@ -25,7 +27,8 @@ typedef struct Game
 
     BulletPool enemyBulletPool;
     BulletPool playerBulletPool;
-
+    Spawner enemySpawner;
+    EnemyPool enemyPool;
     Background background;
     
 

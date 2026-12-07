@@ -5,12 +5,8 @@ void initEnemy(Enemy *enemy, Atlas *atlas, Vector2 pos)
      GameObjectInit(&enemy->base, (Vector2){400, 280}, (Vector2){100, 100}, (Texture2D){0});
 
     enemy->base.position = pos;
-    //enemy->base.position = (Vector2){960, 0};
-    //enemy->base.size = (Vector2){50, 50};
     enemy->speed = 30.f;
     enemy->shootingOffset =(Vector2){Vector2Scale(enemy->base.size, 0.3f).x,0};
-    // for (int i = 0; i < MAX_BULLETS; i++)
-    //     enemy->bullets[i] = createBullet(Vector2Add(enemy->position, enemy->shootingOffset));
     enemy->base.isActive=true;
 
     GameObjectSetSprite(&enemy->base, atlas, SPRITE_ENEMY);
@@ -27,4 +23,9 @@ void UpdateEnemy(Enemy *enemy, BulletPool *pool, float delta)
 void DrawEnemy(Enemy *enemy)
 {
     GameObjectDraw(&enemy->base);
+}
+
+void shootEnemyBullet(Enemy *enemy, BulletPool *pool)
+{
+
 }

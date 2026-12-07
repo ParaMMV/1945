@@ -6,12 +6,7 @@ void InitEnemyPool(EnemyPool *pool, Atlas *atlas)
 
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
-        
-    int maxX = SCREEN_WIDTH - 31;            //temporaneo!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    if (maxX < 0) maxX = 0;
-    Vector2 pos = { (float)GetRandomValue(0, maxX), -31 };
-
-        initEnemy(&pool->enemies[i], atlas,pos);
+        initEnemy(&pool->enemies[i], atlas,(Vector2){0,0});
 
         pool->enemies[i].base.isActive = false;
 
@@ -19,6 +14,34 @@ void InitEnemyPool(EnemyPool *pool, Atlas *atlas)
             &pool->available,
             &pool->enemies[i]
         );
+    }
+}
+
+void UpdateEnemyPool(EnemyPool *pool, BulletPool *bulletPool,float delta)
+{
+    for (int i = 0; i < MAX_ENEMIES; i++)
+    {
+        Enemy *enemy = &pool->enemies[i];
+
+        if (!enemy->base.isActive)
+            continue;
+
+        UpdateEnemy(enemy, bulletPool,delta);
+
+        if (!enemy->base.isActive)
+            ReleaseEnemy(pool, enemy);
+    }
+    
+}
+
+void DrawEnemyPool(EnemyPool *pool)
+{
+    for (int i = 0; i < MAX_ENEMIES; i++)
+    {
+        Enemy *enemy = &pool->enemies[i];
+
+        if (enemy->base.isActive)
+            DrawEnemy(enemy);
     }
 }
 
@@ -33,6 +56,12 @@ Enemy *GetEnemy(EnemyPool *pool, Vector2 spawnPos)
     enemy->base.isActive = true;
 
     return enemy;
+}
+
+GameObject *SpawnEnemyFn(void *pool, Vector2 pos)
+{
+    Enemy *e = GetEnemy((EnemyPool *)pool, pos);
+    return e ? &e->base : NULL;
 }
 
 void ReleaseEnemy(EnemyPool *pool, Enemy *enemy)

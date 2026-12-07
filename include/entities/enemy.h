@@ -21,5 +21,5 @@ typedef struct Enemy
 void initEnemy(Enemy *enemy, Atlas *atlas, Vector2 pos);
 void UpdateEnemy(Enemy *enemy, BulletPool* pool, float delta);
 void DrawEnemy(Enemy *enemy);
-void shootBullet(Enemy *enemy, BulletPool *pool);
+void shootEnemyBullet(Enemy *enemy, BulletPool *pool);
 #endif

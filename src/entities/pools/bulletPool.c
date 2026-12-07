@@ -26,6 +26,9 @@ void UpdateBulletPool(BulletPool *pool, float delta)
 
         UpdateBullet(bullet, delta);
 
+        if (bullet->base.position.y + bullet->base.size.y < 0)
+        ReleaseBullet(pool, bullet);
+
         if (!bullet->base.isActive)
             ReleaseBullet(pool, bullet);
     }

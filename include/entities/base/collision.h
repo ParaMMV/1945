@@ -5,13 +5,9 @@
 #include "entities/bullet.h"
 #include "entities/enemy.h"
 #include "entities/upgrade.h"
+#include "entities/pools/enemyPool.h"
 
-void HandleCollisions(
-    Player *player,
-    Enemy enemies[], int enemyCount,
-    BulletPool *playerBulletPool,
-    BulletPool *enemyBulletPool,
-    Upgrade upgrades[], int upgradeCount
-);
+void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool, Upgrade upgrades[], int upgradeCount);
+static void DamagePlayer(Player *player, int amount);
 
 #endif
