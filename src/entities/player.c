@@ -7,11 +7,12 @@ void initPlayer(Player *player, Atlas *atlas)
     player->canShoot = true;
     player->health = 3;
     player->invulnTimer = 0.f;
+    player->direction = (Vector2){0,-1};
 
     GameObjectSetSprite(&player->base, atlas, SPRITE_PLAYER);
 
 
-    player->shootingOffset = (Vector2){ Vector2Scale(player->base.size, 0.3f).x, 0 };
+    player->shootingOffset = (Vector2){ Vector2Scale(player->base.size, 0.35f).x, 0 };
 
     AnimatorSetRow(&player->anim, &player->base.source,2, 3, 16, true);
 }
@@ -19,7 +20,7 @@ void initPlayer(Player *player, Atlas *atlas)
 void shootBullet(Player *player, BulletPool *pool)
 {
     Vector2 spawnPosition = Vector2Add(player->base.position,player->shootingOffset);
-    GetBullet(pool, spawnPosition);
+    GetBullet(pool, spawnPosition, player->direction);
 }
 
 void UpdatePlayer(Player *player, BulletPool *pool, float delta)

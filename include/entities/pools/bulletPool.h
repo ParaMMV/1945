@@ -11,9 +11,9 @@ typedef struct BulletPool
     aiv_queue_t available;
 } BulletPool;
 
-void InitBulletPool(BulletPool *pool);
+void InitBulletPool(BulletPool *pool, Atlas *atlas);
 
-Bullet *GetBullet(BulletPool *pool, Vector2 spawnPos);
+Bullet *GetBullet(BulletPool *pool, Vector2 spawnPos, Vector2 direction);
 
 void ReleaseBullet(BulletPool *pool, Bullet *bullet);
 

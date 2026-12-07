@@ -1,12 +1,12 @@
 #include "entities/pools/bulletPool.h"
 
-void InitBulletPool(BulletPool *pool)
+void InitBulletPool(BulletPool *pool, Atlas *atlas)
 {
     aiv_queue_init(&pool->available);
 
     for (int i = 0; i < MAX_BULLETS; i++)
     {
-        initBullet(&pool->bullets[i], (Vector2){0, 0});
+        initBullet(&pool->bullets[i], (Vector2){0, 0}, atlas);
 
         aiv_queue_enqueue(
             &pool->available,
@@ -26,11 +26,9 @@ void UpdateBulletPool(BulletPool *pool, float delta)
 
         UpdateBullet(bullet, delta);
 
-        if (bullet->base.position.y + bullet->base.size.y < 0)
+        if (bullet->base.position.y + bullet->base.size.y < 0 || bullet->base.position.y > SCREEN_HEIGHT ||
+            bullet->base.position.x + bullet->base.size.x < 0 || bullet->base.position.x > SCREEN_WIDTH)
         ReleaseBullet(pool, bullet);
-
-        if (!bullet->base.isActive)
-            ReleaseBullet(pool, bullet);
     }
 }
 
@@ -45,7 +43,7 @@ void DrawBulletPool(BulletPool *pool)
     }
 }
 
-Bullet *GetBullet(BulletPool *pool, Vector2 spawnPos)
+Bullet *GetBullet(BulletPool *pool, Vector2 spawnPos, Vector2 direction)
 {
     Bullet *bullet = aiv_queue_dequeue(&pool->available);
 
@@ -53,6 +51,7 @@ Bullet *GetBullet(BulletPool *pool, Vector2 spawnPos)
         return NULL;
 
     bullet->base.position = spawnPos;
+    bullet->direction = direction;
     bullet->base.isActive = true;
 
     return bullet;

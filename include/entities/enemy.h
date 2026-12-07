@@ -14,8 +14,12 @@ typedef struct Enemy
 {
     GameObject base;
     float speed;
+    Vector2 direction;
+
     Vector2 shootingOffset;
     Animator anim;
+
+    float bulletTimer;
 } Enemy;
 
 void initEnemy(Enemy *enemy, Atlas *atlas, Vector2 pos);

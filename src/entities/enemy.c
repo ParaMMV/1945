@@ -1,13 +1,14 @@
 #include "entities/enemy.h"
+#include <stdio.h>
 
 void initEnemy(Enemy *enemy, Atlas *atlas, Vector2 pos)
 {
-     GameObjectInit(&enemy->base, (Vector2){400, 280}, (Vector2){100, 100}, (Texture2D){0});
-
-    enemy->base.position = pos;
-    enemy->speed = 30.f;
+     GameObjectInit(&enemy->base, pos, (Vector2){62, 62}, (Texture2D){0});
+    enemy->speed = 80.f;
     enemy->shootingOffset =(Vector2){Vector2Scale(enemy->base.size, 0.3f).x,0};
     enemy->base.isActive=true;
+    enemy->direction=(Vector2){0,1};
+    enemy->bulletTimer=0.0f;
 
     GameObjectSetSprite(&enemy->base, atlas, SPRITE_ENEMY);
     AnimatorSetRow(&enemy->anim, &enemy->base.source,2, 3, 16, true);
@@ -15,9 +16,17 @@ void initEnemy(Enemy *enemy, Atlas *atlas, Vector2 pos)
 
 void UpdateEnemy(Enemy *enemy, BulletPool *pool, float delta)
 {
-    enemy->base.position.y += enemy->speed * delta;
+    enemy->base.position.y += enemy->direction.y * enemy->speed * delta;
 
     AnimatorUpdate(&enemy->anim, delta,&enemy->base.source);
+    
+    enemy->bulletTimer += delta;
+
+    if(enemy->bulletTimer>=2)
+    {
+        shootEnemyBullet(enemy,pool);
+        enemy->bulletTimer=0;
+    }
 }
 
 void DrawEnemy(Enemy *enemy)
@@ -27,5 +36,5 @@ void DrawEnemy(Enemy *enemy)
 
 void shootEnemyBullet(Enemy *enemy, BulletPool *pool)
 {
-
+    GetBullet(pool,enemy->base.position,enemy->direction);
 }

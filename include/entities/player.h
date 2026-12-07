@@ -14,7 +14,8 @@ typedef struct Player
 {
     GameObject base;
     float speed;
-    Vector2 velocity;
+    Vector2 direction;
+    
     bool canShoot;
     int health;
     float invulnTimer;
