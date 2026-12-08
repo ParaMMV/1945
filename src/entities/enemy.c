@@ -3,7 +3,7 @@
 
 void initEnemy(Enemy *enemy, Atlas *atlas, Vector2 pos)
 {
-     GameObjectInit(&enemy->base, pos, (Vector2){62, 62});
+     GameObjectInit(&enemy->base, pos, (Vector2){31, 31});
     enemy->speed = 80.f;
     enemy->shootingOffset =(Vector2){Vector2Scale(enemy->base.size, 0.3f).x,0};
     enemy->base.isActive=true;

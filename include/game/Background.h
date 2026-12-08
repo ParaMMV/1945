@@ -37,7 +37,7 @@ typedef struct Background
     float      spawnInterval;
 } Background;
 
-void InitBackground(Background *bg, Atlas *atlas, Rectangle tile,
+void InitBackground(Background *bg, const Atlas *atlas, Rectangle tile,
                     Vector2 tileSize, float scrollSpeed);
 void UpdateBackground(Background *bg, float delta);
 void DrawBackground(const Background *bg);

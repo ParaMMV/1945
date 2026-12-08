@@ -23,7 +23,7 @@ void StartRun(Game *game)
                 game->enemyPool.enemies[0].base.size, 2.0f, 1, 20.f);
 
     InitBackground(&game->background, &game->atlas,
-                   (Rectangle){269, 369, 30, 30},(Vector2){64, 64},60.f);
+                   (Rectangle){269, 369, 30, 30},(Vector2){30, 30},60.f);
 }
 
 

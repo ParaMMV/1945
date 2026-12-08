@@ -33,13 +33,12 @@ static void SpawnIsland(Background *bg)
 
     SpriteId id = SPRITE_ISLAND_0 + GetRandomValue(0, ISLAND_TYPES - 1);
     Rectangle src = bg->atlas->regions[id];
-    Vector2 size = { src.width * bg->islandScale, src.height * bg->islandScale };
 
-    int maxX = SCREEN_WIDTH - (int)size.x;
+    int maxX = SCREEN_WIDTH - 63;
     if (maxX < 0) maxX = 0;
-    Vector2 pos = { (float)GetRandomValue(0, maxX), -size.y };
+    Vector2 pos = { (float)GetRandomValue(0, maxX), -63};
 
-    GameObjectInit(go, pos, size);
+    GameObjectInit(go, pos, (Vector2){63,63});
     GameObjectSetSprite(go, bg->atlas, id);
     aiv_list_add(&bg->islands, go);
 }

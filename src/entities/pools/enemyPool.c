@@ -28,6 +28,10 @@ void UpdateEnemyPool(EnemyPool *pool, BulletPool *bulletPool,float delta)
 
         UpdateEnemy(enemy, bulletPool,delta);
 
+        if (enemy->base.position.y + enemy->base.size.y < 0 || enemy->base.position.y > SCREEN_HEIGHT ||
+            enemy->base.position.x + enemy->base.size.x < 0 || enemy->base.position.x > SCREEN_WIDTH)
+        ReleaseEnemy(pool, enemy);
+
         if (!enemy->base.isActive)
             ReleaseEnemy(pool, enemy);
     }

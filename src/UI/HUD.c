@@ -1,42 +1,66 @@
 #include "UI/HUD.h"
 #include "game/GameConfig.h"
 
-// approximate: verify with the debug viewer (small orange P-38 in the atlas)
-static const Rectangle LIFE_ICON = { 4, 270, 30, 30 };
-
 void InitHud(Hud *hud, const Atlas *atlas)
 {
-    hud->texture  = atlas->texture;
-    hud->lifeIcon = LIFE_ICON;
+    hud->atlas = atlas;
 }
 
+// Converts a rectangle in HUD-relative units (0..1) to screen pixels
+static Rectangle HudRect(Rectangle area, float x, float y, float w, float h)
+{
+    return (Rectangle){area.x + x * area.width, area.y + y * area.height,
+                       w * area.width, h * area.height};
+}
 
 void DrawHud(const Hud *hud, const Player *p)
 {
-    const int top = SCREEN_HEIGHT - HUD_HEIGHT;
+    const Rectangle area = {0, HUD_TOP, SCREEN_WIDTH, HUD_HEIGHT};
 
     // panel
-    DrawRectangle(0, top, SCREEN_WIDTH, HUD_HEIGHT, (Color){ 45, 45, 45, 255 });
+    DrawRectangleRec(area, (Color){45, 45, 45, 255});
 
-    // lives: one icon per life
+    Rectangle src = hud->atlas->regions[SPRITE_LIFE_ICON];
+    float iconH = area.height * 0.40f;
+    float iconW = iconH * (src.width / src.height);
     for (int i = 0; i < p->lives; i++)
     {
-        Rectangle dst = { 40.f + i * 50.f, top + 15.f, 40.f, 40.f };
-        DrawTexturePro(hud->texture, hud->lifeIcon, dst, (Vector2){0, 0}, 0.f, WHITE);
+        Rectangle dst = {area.x + area.width * 0.03f + i * iconW * 1.2f,
+                         area.y + area.height * 0.10f, iconW, iconH};
+        DrawTexturePro(hud->atlas->texture, src, dst, (Vector2){0, 0}, 0.f, WHITE);
     }
 
     // health bar
     float ratio = (float)p->health / (float)p->maxHealth;
-    if (ratio < 0.f) ratio = 0.f;
-    if (ratio > 1.f) ratio = 1.f;
+    if (ratio < 0.f)
+        ratio = 0.f;
+    if (ratio > 1.f)
+        ratio = 1.f;
 
-    Rectangle bar = { 40.f, top + 65.f, 300.f, 22.f };
+    Rectangle bar = HudRect(area, 0.03f, 0.58f, 0.18f, 0.25f);
     DrawRectangleRec(bar, BLACK);
     DrawRectangle((int)bar.x, (int)bar.y, (int)(bar.width * ratio), (int)bar.height,
-                  ratio > 0.3f ? GREEN : RED);          // turns red when low
+                  ratio > 0.3f ? GREEN : RED);
     DrawRectangleLinesEx(bar, 2.f, GRAY);
 
-    // score
-    DrawText("SCORE:", 480, top + 30, 32, ORANGE);
-    DrawText(TextFormat("%d", p->score), 480, top + 62, 32, YELLOW);
+    // score: text size is a fraction of the HUD height
+    int fontSize = (int)(area.height * 0.30f);
+    Rectangle label = HudRect(area, 0.35f, 0.12f, 0, 0);
+    Rectangle value = HudRect(area, 0.35f, 0.50f, 0, 0);
+    DrawText("SCORE:", (int)label.x, (int)label.y, fontSize, ORANGE);
+    DrawText(TextFormat("%06d", p->score), (int)value.x, (int)value.y, fontSize, YELLOW);
+
+    // Right-side image (1945 logo / aircraft)
+    Rectangle logoSrc = hud->atlas->regions[SPRITE_GAME_LOGO];
+
+    float logoH = area.height * 0.90f;
+    float logoW = logoH * (logoSrc.width / logoSrc.height);
+
+    Rectangle logoDst = {
+        area.x + area.width - logoW - area.width * 0.01f,
+        area.y + (area.height - logoH) / 2.0f,
+        logoW,
+        logoH};
+
+    DrawTexturePro(hud->atlas->texture,logoSrc,logoDst,(Vector2){0, 0},0.0f,WHITE);
 }
