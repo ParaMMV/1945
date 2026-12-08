@@ -2,6 +2,7 @@
 #define GAMEOBJECT_H
 
 #include "raylib/raylib.h"
+#include "helpers/atlas.h"
 #include <stdbool.h>
 
 typedef struct GameObject
@@ -24,7 +25,8 @@ typedef struct GameObject
     bool isActive;
 } GameObject;
 
-void      GameObjectInit(GameObject *go, Vector2 position, Vector2 size, Texture2D texture);
+void      GameObjectInit(GameObject *go, Vector2 position, Vector2 size);
+void      GameObjectSetSprite(GameObject *go, const Atlas *atlas, SpriteId id);
 Rectangle GameObjectRect(const GameObject *go);
 Rectangle GameObjectHitbox(const GameObject *go);
 Vector2   GameObjectCenter(const GameObject *go);

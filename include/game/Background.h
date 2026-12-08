@@ -19,6 +19,9 @@ static const Rectangle ISLAND_SOURCES[ISLAND_TYPES] = {
 
 typedef struct Background
 {
+
+    const Atlas *atlas;
+
     Texture2D texture;   // borrowed handle (the atlas), not owned
     Rectangle tile;      // tile region inside the texture
     Vector2   tileSize;  // on-screen size of one tile
@@ -34,7 +37,7 @@ typedef struct Background
     float      spawnInterval;
 } Background;
 
-void InitBackground(Background *bg, Texture2D texture, Rectangle tile,
+void InitBackground(Background *bg, Atlas *atlas, Rectangle tile,
                     Vector2 tileSize, float scrollSpeed);
 void UpdateBackground(Background *bg, float delta);
 void DrawBackground(const Background *bg);

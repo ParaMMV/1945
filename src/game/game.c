@@ -22,7 +22,7 @@ void StartRun(Game *game)
     InitSpawner(&game->enemySpawner, &game->enemyPool, SpawnEnemyFn,
                 game->enemyPool.enemies[0].base.size, 2.0f, 1, 20.f);
 
-    InitBackground(&game->background, game->atlas.texture,
+    InitBackground(&game->background, &game->atlas,
                    (Rectangle){269, 369, 30, 30},(Vector2){64, 64},60.f);
 }
 

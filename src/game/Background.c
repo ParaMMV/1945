@@ -1,9 +1,9 @@
 #include "game/Background.h"
 
-void InitBackground(Background *bg, Texture2D texture, Rectangle tile,
+void InitBackground(Background *bg, const Atlas *atlas, Rectangle tile,
                     Vector2 tileSize, float scrollSpeed)
 {
-    bg->texture = texture;
+    bg->atlas = atlas;
     bg->tile = tile;
     bg->tileSize = tileSize;
     bg->scrollSpeed = scrollSpeed;
@@ -31,15 +31,16 @@ static void SpawnIsland(Background *bg)
     GameObject *go = malloc(sizeof *go);
     if (!go) { TraceLog(LOG_ERROR, "island alloc failed"); return; }
 
-    Rectangle src = ISLAND_SOURCES[GetRandomValue(0, ISLAND_TYPES - 1)];
+    SpriteId id = SPRITE_ISLAND_0 + GetRandomValue(0, ISLAND_TYPES - 1);
+    Rectangle src = bg->atlas->regions[id];
     Vector2 size = { src.width * bg->islandScale, src.height * bg->islandScale };
 
     int maxX = SCREEN_WIDTH - (int)size.x;
     if (maxX < 0) maxX = 0;
     Vector2 pos = { (float)GetRandomValue(0, maxX), -size.y };
 
-    GameObjectInit(go, pos, size, bg->texture);
-    go->source = src;
+    GameObjectInit(go, pos, size);
+    GameObjectSetSprite(go, bg->atlas, id);
     aiv_list_add(&bg->islands, go);
 }
 
@@ -74,17 +75,17 @@ void UpdateBackground(Background *bg, float delta)
 
 void DrawBackground(const Background *bg)
 {
-    // water tiles; start one tile above the screen so the scroll never shows a gap
+    Texture2D tex = bg->atlas->texture;
+
     for (float y = bg->offset - bg->tileSize.y; y < SCREEN_HEIGHT; y += bg->tileSize.y)
     {
         for (float x = 0; x < SCREEN_WIDTH; x += bg->tileSize.x)
         {
             Rectangle dst = { x, floorf(y), bg->tileSize.x, bg->tileSize.y };
-            DrawTexturePro(bg->texture, bg->tile, dst, (Vector2){0, 0}, 0.f, WHITE);
+            DrawTexturePro(tex, bg->tile, dst, (Vector2){0, 0}, 0.f, WHITE);
         }
     }
 
-    // islands on top of the water
     for (aiv_list_node_t *n = bg->islands.head; n; n = n->next)
         GameObjectDraw((GameObject *)n->data);
 }

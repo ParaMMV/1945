@@ -3,7 +3,6 @@
 
 #include "raylib/raylib.h"
 #include "entities/base/GameObject.h"
-#include "helpers/atlas.h"
 typedef struct Bullet
 {
     GameObject base;   

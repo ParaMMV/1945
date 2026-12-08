@@ -2,7 +2,7 @@
 
 void initBullet(Bullet *bullet, Vector2 spawnPos, Atlas *atlas)
 {
-     GameObjectInit(&bullet->base, spawnPos, (Vector2){31, 31}, (Texture2D){0});
+     GameObjectInit(&bullet->base, spawnPos, (Vector2){31, 31});
     bullet->base.isActive = false;   
     bullet->base.tint = YELLOW;     
     bullet->speed = 750.f;

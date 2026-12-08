@@ -9,7 +9,6 @@
 #include "entities/pools/bulletPool.h"
 #include "entities/base/GameObject.h"
 #include "helpers/Animator.h"
-#include "helpers/atlas.h"
 typedef struct Enemy
 {
     GameObject base;

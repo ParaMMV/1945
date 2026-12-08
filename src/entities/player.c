@@ -2,7 +2,7 @@
 
 void initPlayer(Player *player, Atlas *atlas)
 {
-    GameObjectInit(&player->base, (Vector2){400, 280}, (Vector2){100, 100}, (Texture2D){0});
+    GameObjectInit(&player->base, (Vector2){400, 280}, (Vector2){100, 100});
     player->speed = 300.f;
     player->canShoot = true;
     player->health = 3;

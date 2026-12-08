@@ -3,17 +3,23 @@
 #include "entities/base/GameObject.h"
 
 // Sets sensible defaults: active, white tint, no rotation, hitbox = size
- void GameObjectInit(GameObject *go, Vector2 position, Vector2 size, Texture2D texture)
+ void GameObjectInit(GameObject *go, Vector2 position, Vector2 size)
 {
+    go->texture = (Texture2D){0};
     go->position     = position;
     go->size         = size;
     go->rotation     = 0.f;
     go->hitboxOffset = (Vector2){0, 0};
     go->hitboxSize   = (Vector2){0, 0};
-    go->texture      = texture;
     go->source       = (Rectangle){0, 0, 0, 0};
     go->tint         = WHITE;
     go->isActive     = true;
+}
+
+void GameObjectSetSprite(GameObject *go, const Atlas *atlas, SpriteId id)
+{
+    go->texture = atlas->texture;
+    go->source  = atlas->regions[id];
 }
 
 
