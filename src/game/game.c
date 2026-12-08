@@ -1,45 +1,56 @@
 #include "game/game.h"
 
-void InitGame(Game *game)
+void InitGame(Game *game)           // once, after InitWindow
 {
     *game = (Game){0};
-
     LoadAtlas(&game->atlas, "./bin/resources/Textures/atlas.png");
+    InitHud(&game->hud, &game->atlas);
+    StartRun(game);
+}
+
+void StartRun(Game *game)
+{
+    UnloadBackground(&game->background);   // frees the island list (safe on a zeroed one)
+
+    game->state = STATE_PLAYING;
 
     initPlayer(&game->player, &game->atlas);
-
-    InitBulletPool(&game->playerBulletPool,&game->atlas);
-
-    InitBulletPool(&game->enemyBulletPool,&game->atlas);
+    InitBulletPool(&game->playerBulletPool, &game->atlas);
+    InitBulletPool(&game->enemyBulletPool, &game->atlas);
     InitEnemyPool(&game->enemyPool, &game->atlas);
 
-    InitSpawner(&game->enemySpawner, &game->enemyPool, SpawnEnemyFn,game->enemyPool.enemies[0].base.size,2.0f,1, 20.f);    
+    InitSpawner(&game->enemySpawner, &game->enemyPool, SpawnEnemyFn,
+                game->enemyPool.enemies[0].base.size, 2.0f, 1, 20.f);
 
-    InitBackground(&game->background,game->atlas.texture,(Rectangle){269, 369, 30, 30},(Vector2){64, 64},60.f);
+    InitBackground(&game->background, game->atlas.texture,
+                   (Rectangle){269, 369, 30, 30},(Vector2){64, 64},60.f);
+}
+
+
+void UpdatePlaying(Game *game, float delta)
+{
+    UpdatePlayer(&game->player, &game->playerBulletPool, delta);
+    UpdateSpawner(&game->enemySpawner, delta);
+    UpdateEnemyPool(&game->enemyPool, &game->enemyBulletPool, delta);
+    UpdateBulletPool(&game->playerBulletPool, delta);
+    UpdateBulletPool(&game->enemyBulletPool, delta);
+
+    HandleCollisions(&game->player, &game->enemyPool, &game->playerBulletPool,
+                     &game->enemyBulletPool, game->upgrades, MAX_UPGRADES);
+
+    if (game->player.lives <= 0)
+        game->state = STATE_GAME_OVER;
 }
 
 void UpdateGame(Game *game, float delta)
 {
-    // Background
-    UpdateBackground(&game->background, delta);
+    UpdateBackground(&game->background, delta);   // keeps scrolling in every state
 
-    // Player
-    UpdatePlayer(&game->player, &game->playerBulletPool, delta);
-
-    // Enemies
-    UpdateEnemyPool(&game->enemyPool, &game->enemyBulletPool, delta);
-
-    // Bullets
-    UpdateBulletPool(&game->playerBulletPool, delta);
-    UpdateBulletPool(&game->enemyBulletPool, delta);
-
-    UpdateSpawner(&game->enemySpawner, delta);
-    //UpdateSpawner(&game->upgradeSpawner, delta);
-
-
-
-    // Collisions
-    HandleCollisions(&game->player,&game->enemyPool,&game->playerBulletPool,&game->enemyBulletPool,game->upgrades,MAX_UPGRADES);
+    switch (game->state)
+    {
+        case STATE_PLAYING:   UpdatePlaying(game, delta); break;
+        case STATE_GAME_OVER: if (IsKeyPressed(KEY_ENTER)) StartRun(game); break;
+    }
 }
 
 void DrawGame(Game *game)
@@ -53,12 +64,15 @@ void DrawGame(Game *game)
 
     DrawBulletPool(&game->playerBulletPool);
     DrawBulletPool(&game->enemyBulletPool);
+
+    DrawHud(&game->hud, &game->player);
 }
 
-// void UnloadGame(Game *game)
-// {
-//     UnloadAtlas(&game->atlas);
-// }
+void UnloadGame(Game *game)
+{
+    UnloadBackground(&game->background);  
+    UnloadAtlas(&game->atlas);
+}
 
 int main(void)
 {
@@ -80,7 +94,7 @@ int main(void)
         EndDrawing();
     }
 
-    // UnloadGame(&game);
+         UnloadGame(&game);
 
     CloseWindow();
 

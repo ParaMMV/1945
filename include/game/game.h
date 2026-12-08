@@ -14,9 +14,14 @@
 #include "helpers/atlas.h"
 #include "game/Background.h"
 #include "entities/Spawner/spawner.h"
+#include "UI/HUD.h"
+
+typedef enum { STATE_PLAYING, STATE_GAME_OVER } GameState;
 
 typedef struct Game
 {
+    GameState state;
+
     Atlas atlas;
 
     Player player;
@@ -30,13 +35,17 @@ typedef struct Game
     Spawner enemySpawner;
     EnemyPool enemyPool;
     Background background;
+
+    Hud hud;
     
 
 
 } Game;
 
+static void StartRun(Game *game);
 void InitGame(Game *game);
 void UpdateGame(Game *game, float delta);
+static void UpdatePlaying(Game *game, float delta);
 void DrawGame(Game *game);
 void UnloadGame(Game *game);
 

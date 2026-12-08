@@ -8,6 +8,10 @@ void initPlayer(Player *player, Atlas *atlas)
     player->health = 3;
     player->invulnTimer = 0.f;
     player->direction = (Vector2){0,-1};
+    player->maxHealth = 100;
+    player->health    = player->maxHealth;
+    player->lives     = 3;
+    player->score     = 0;
 
     GameObjectSetSprite(&player->base, atlas, SPRITE_PLAYER);
 
@@ -42,6 +46,7 @@ void UpdatePlayer(Player *player, BulletPool *pool, float delta)
 void DrawPlayer(Player *player)
 {
     if (player->invulnTimer > 0.f && ((int)(player->invulnTimer * 10) % 2 == 0))
+    
         return;
 
     GameObjectDraw(&player->base);

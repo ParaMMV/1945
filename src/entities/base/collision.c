@@ -5,11 +5,24 @@
 
 static void DamagePlayer(Player *player, int amount)
 {
-    if (player->invulnTimer > 0.f)
-        return;
+     if (player->invulnTimer > 0.f) return;
 
     player->health -= amount;
     player->invulnTimer = 1.0f;
+
+    if (player->health <= 0)
+    {
+        player->lives--;
+        if (player->lives > 0)
+        {
+            player->health = player->maxHealth;   
+            player->invulnTimer = 2.0f;           
+        }
+        else
+        {
+            player->health = 0;
+        }
+    }
 }
 
 void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool, Upgrade upgrades[], int upgradeCount)
@@ -30,6 +43,7 @@ void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *player
 
             if (GameObjectsCollide(&pb->base,&enemiesPool->enemies[e].base))
             {
+                player->score += 100;
                 ReleaseBullet(playerBulletPool, pb);
                 ReleaseEnemy(enemiesPool,&enemiesPool->enemies[e]);
                 break;
@@ -67,7 +81,7 @@ void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *player
         if (GameObjectsCollide(&eb->base, &player->base))
         {
             ReleaseBullet(enemyBulletPool, eb);
-            DamagePlayer(player, 1);
+            DamagePlayer(player, 10);
         }
     }
 
@@ -79,7 +93,7 @@ void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *player
 
         if (GameObjectsCollide(&enemiesPool->enemies[e].base, &player->base))
         {
-            DamagePlayer(player, 1);
+            DamagePlayer(player, 50);
         }
     }
 

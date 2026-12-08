@@ -22,7 +22,6 @@ typedef struct Atlas
 
 void      LoadAtlas(Atlas *atlas, const char *path);
 void      UnloadAtlas(Atlas *atlas);
-Rectangle AtlasRegion(const Atlas *atlas, SpriteId id);
 
 // Points a GameObject at a sprite in the atlas
 void GameObjectSetSprite(GameObject *go, const Atlas *atlas, SpriteId id);

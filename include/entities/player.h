@@ -17,10 +17,14 @@ typedef struct Player
     Vector2 direction;
     
     bool canShoot;
-    int health;
     float invulnTimer;
     Vector2 shootingOffset;
     Animator anim;
+
+    int health;       
+    int maxHealth;   
+    int lives;        
+    int score;
 } Player;
 
 void initPlayer(Player *player, Atlas *atlas);
