@@ -3,7 +3,10 @@
 void InitGame(Game *game)           // once, after InitWindow
 {
     *game = (Game){0};
-    LoadAtlas(&game->atlas, "./bin/resources/Textures/atlas.png");
+    LoadAtlas(&game->atlas, "./resources/textures/atlas.png");
+    //game->audio = AudioCreate();
+    InitAudio();
+
     InitHud(&game->hud, &game->atlas);
     StartRun(game);
 }
@@ -11,8 +14,10 @@ void InitGame(Game *game)           // once, after InitWindow
 void StartRun(Game *game)
 {
     UnloadBackground(&game->background);   // frees the island list (safe on a zeroed one)
-
+    
     game->state = STATE_PLAYING;
+    //AudioPlayMusic(game->audio, MUSIC_GAME);
+    PlayMusic(MUSIC_MENU);
 
     initPlayer(&game->player, &game->atlas);
     InitBulletPool(&game->playerBulletPool, &game->atlas);
@@ -34,6 +39,9 @@ void UpdatePlaying(Game *game, float delta)
     UpdateEnemyPool(&game->enemyPool, &game->enemyBulletPool, delta);
     UpdateBulletPool(&game->playerBulletPool, delta);
     UpdateBulletPool(&game->enemyBulletPool, delta);
+    //AudioUpdate(game->audio);
+    UpdateAudio();
+
 
     HandleCollisions(&game->player, &game->enemyPool, &game->playerBulletPool,
                      &game->enemyBulletPool, game->upgrades, MAX_UPGRADES);
@@ -45,7 +53,7 @@ void UpdatePlaying(Game *game, float delta)
 void UpdateGame(Game *game, float delta)
 {
     UpdateBackground(&game->background, delta);   // keeps scrolling in every state
-
+    
     switch (game->state)
     {
         case STATE_PLAYING:   UpdatePlaying(game, delta); break;
@@ -69,14 +77,19 @@ void DrawGame(Game *game)
 }
 
 void UnloadGame(Game *game)
-{
+{   
     UnloadBackground(&game->background);  
     UnloadAtlas(&game->atlas);
+    //AudioDestroy(game->audio);
+    //game->audio = NULL;
+    ShutdownAudio();
 }
 
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Shooter");
+    ChangeDirectory(GetApplicationDirectory());
+    printf("%s", GetApplicationDirectory());
     SetTargetFPS(GetMonitorRefreshRate(0));
 
     Game game = {0};

@@ -24,6 +24,7 @@ void UpdateEnemy(Enemy *enemy, BulletPool *pool, float delta)
 
     if(enemy->bulletTimer>=2)
     {
+        PlaySfx(SFX_SHOT);
         shootEnemyBullet(enemy,pool);
         enemy->bulletTimer=0;
     }

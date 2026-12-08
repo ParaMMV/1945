@@ -8,6 +8,7 @@
 #include "entities/pools/bulletPool.h"
 #include "game/GameConfig.h"
 #include "helpers/Animator.h"
+#include "helpers/SoundManager.h"
 
 typedef struct Player
 {

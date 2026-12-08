@@ -54,6 +54,7 @@ Bullet *GetBullet(BulletPool *pool, Vector2 spawnPos, Vector2 direction)
     bullet->direction = direction;
     bullet->base.isActive = true;
 
+
     return bullet;
 }
 
