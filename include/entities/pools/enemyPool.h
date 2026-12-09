@@ -9,9 +9,10 @@ typedef struct EnemyPool
 {
     Enemy enemies[MAX_ENEMIES];
     aiv_queue_t available;
+    const Atlas *atlas;
 } EnemyPool;
 
-void InitEnemyPool(EnemyPool *pool, Atlas *atlas);
+void InitEnemyPool(EnemyPool *pool, const Atlas *atlas);
 void UpdateEnemyPool(EnemyPool *pool, BulletPool *bulletPool,float delta);
 void DrawEnemyPool(EnemyPool *pool);
 Enemy *GetEnemy(EnemyPool *pool, Vector2 spawnPos);

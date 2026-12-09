@@ -23,6 +23,7 @@ typedef struct GameObject
 
     // State
     bool isActive;
+    bool isSolid;
 } GameObject;
 
 void      GameObjectInit(GameObject *go, Vector2 position, Vector2 size);

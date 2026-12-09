@@ -15,7 +15,6 @@
 #include "game/Background.h"
 #include "entities/Spawner/spawner.h"
 #include "UI/HUD.h"
-#include "helpers/SoundManager.h"
 
 typedef enum { STATE_PLAYING, STATE_GAME_OVER } GameState;
 

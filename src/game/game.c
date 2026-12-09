@@ -46,13 +46,13 @@ void UpdatePlaying(Game *game, float delta)
     HandleCollisions(&game->player, &game->enemyPool, &game->playerBulletPool,
                      &game->enemyBulletPool, game->upgrades, MAX_UPGRADES);
 
-    if (game->player.lives <= 0)
-        game->state = STATE_GAME_OVER;
+    if (game->player.lives <= 0 && !game->player.isDead)
+    game->state = STATE_GAME_OVER;
 }
 
 void UpdateGame(Game *game, float delta)
 {
-    UpdateBackground(&game->background, delta);   // keeps scrolling in every state
+    UpdateBackground(&game->background, delta);
     
     switch (game->state)
     {
@@ -80,6 +80,10 @@ void UnloadGame(Game *game)
 {   
     UnloadBackground(&game->background);  
     UnloadAtlas(&game->atlas);
+    DestroyBulletPool(&game->playerBulletPool);
+    DestroyBulletPool(&game->enemyBulletPool);
+    DestroyEnemyPool(&game->enemyPool);
+    
     //AudioDestroy(game->audio);
     //game->audio = NULL;
     ShutdownAudio();

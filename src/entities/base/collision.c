@@ -22,8 +22,8 @@ void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *player
             if (GameObjectsCollide(&pb->base,&enemiesPool->enemies[e].base))
             {
                 player->score += 100;
+                EnemyDeath(&enemiesPool->enemies[e]); 
                 ReleaseBullet(playerBulletPool, pb);
-                ReleaseEnemy(enemiesPool,&enemiesPool->enemies[e]);
                 break;
             }
         }
