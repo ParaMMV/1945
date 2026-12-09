@@ -1,8 +1,8 @@
 #include "entities/player.h"
 
-void initPlayer(Player *player, const Atlas *atlas)
+void InitPlayer(Player *player, const Atlas *atlas)
 {
-    GameObjectInit(&player->base, (Vector2){SCREEN_WIDTH* 0.5f, SCREEN_HEIGHT * 0.5f}, PLAYER_SIZE);
+    GameObjectInit(&player->base, (Vector2){SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f}, PLAYER_SIZE);
     player->speed = 300.f;
     player->canShoot = true;
     player->invulnTimer = 0.f;
@@ -10,7 +10,7 @@ void initPlayer(Player *player, const Atlas *atlas)
     player->maxHealth = 100;
     player->health = player->maxHealth;
     player->lives = 3;
-    player->isDead= false;
+    player->isDead = false;
     player->score = 0;
     player->atlas = atlas;
 
@@ -21,40 +21,39 @@ void initPlayer(Player *player, const Atlas *atlas)
     AnimatorSetRow(&player->anim, &player->base.source, 2, 3, 16, true);
 }
 
-void shootBullet(Player *player, BulletPool *pool)
+void ShootBullet(Player *player, BulletPool *pool)
 {
     PlaySfx(SFX_SHOT);
     Vector2 spawnPosition = Vector2Add(player->base.position, player->shootingOffset);
     GetBullet(pool, spawnPosition, player->direction);
 }
 
-
-void TakeDamage(Player *player, int amount)
+void PlayerTakeDamage(Player *player, int amount)
 {
-    if (player->isDead || player->invulnTimer > 0.f) return;
+    if (player->isDead || player->invulnTimer > 0.f)
+        return;
 
     player->health -= amount;
 
     if (player->health > 0)
     {
-        player->invulnTimer = 1.0f;          // survived: short grace period
+        player->invulnTimer = 3.0f; // survived: short grace period
         return;
     }
 
     player->health = 0;
     player->lives--;
     player->isDead = true;
-    player->invulnTimer = 0.f;               // so the explosion isn't hidden by the blink
+    player->invulnTimer = 0.f; // so the explosion isn't hidden by the blink
     BecomeExplosion(&player->base, &player->anim, player->atlas);
 }
 
-static void RespawnPlayer(Player *player)
+void RespawnPlayer(Player *player)
 {
     Vector2 c = GameObjectCenter(&player->base);
-    player->base.size     = PLAYER_SIZE;
-    player->base.position = (Vector2){ c.x - PLAYER_SIZE.x / 2, c.y - PLAYER_SIZE.y / 2 };
-    player->base.rotation = 0.f;
-    player->base.isSolid  = true;
+    player->base.size = PLAYER_SIZE;
+    player->base.position = (Vector2){c.x - PLAYER_SIZE.x / 2, c.y - PLAYER_SIZE.y / 2};
+    player->base.isSolid = true;
 
     GameObjectSetSprite(&player->base, player->atlas, SPRITE_PLAYER);
     AnimatorSetRow(&player->anim, &player->base.source, 2, 3, 16, true);
@@ -66,7 +65,7 @@ static void RespawnPlayer(Player *player)
 static void ClampToPlayfield(Player *p)
 {
     GameObject *b = &p->base;
-    b->position.x = Clamp(b->position.x, 0.f, SCREEN_WIDTH     - b->size.x);
+    b->position.x = Clamp(b->position.x, 0.f, SCREEN_WIDTH - b->size.x);
     b->position.y = Clamp(b->position.y, 0.f, PLAYFIELD_HEIGHT - b->size.y);
 }
 
@@ -100,22 +99,21 @@ void UpdatePlayer(Player *player, BulletPool *pool, float delta)
             player->base.position.y += player->speed * delta;
 
         if (IsKeyPressed(KEY_SPACE) && player->canShoot)
-            shootBullet(player, pool);
+            ShootBullet(player, pool);
     }
 
     ClampToPlayfield(player);
 
     if (player->invulnTimer > 0.f)
-            player->invulnTimer -= delta;
+        player->invulnTimer -= delta;
 
     AnimatorUpdate(&player->anim, delta, &player->base.source);
 }
 
-
 void DrawPlayer(Player *player)
 {
 
-    //makes player bilnk when hit
+    // makes player bilnk when hit
     if (player->invulnTimer > 0.f && ((int)(player->invulnTimer * 10) % 2 == 0))
 
         return;

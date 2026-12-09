@@ -2,20 +2,19 @@
 
 void InitEnemyPool(EnemyPool *pool, const Atlas *atlas)
 {
-    pool->atlas=atlas;
+    pool->atlas = atlas;
     aiv_queue_init(&pool->available);
 
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
-        initEnemy(&pool->enemies[i], atlas, (Vector2){0, 0});
-        pool->enemies[i].base.isActive = false;
+        InitEnemy(&pool->enemies[i], atlas, (Vector2){0, 0});
         aiv_queue_enqueue(&pool->available, &pool->enemies[i]);
     }
 }
 
-static bool IsOutOfPlay(const Enemy *enemy)
+bool IsEnemyOutOfPlay(const Enemy *enemy)
 {
-    const float margin = 200.f;   
+    const float margin = 200.f;
     return enemy->base.position.y > SCREEN_HEIGHT ||
            enemy->base.position.x + enemy->base.size.x < -margin ||
            enemy->base.position.x > SCREEN_WIDTH + margin;
@@ -26,17 +25,19 @@ void UpdateEnemyPool(EnemyPool *pool, BulletPool *bulletPool, float delta)
     for (int i = 0; i < MAX_ENEMIES; i++)
     {
         Enemy *enemy = &pool->enemies[i];
-        if (!enemy->base.isActive) continue;
+        if (!enemy->base.isActive)
+            continue;
 
         UpdateEnemy(enemy, bulletPool, delta);
 
         if (enemy->isDead)
         {
             if (enemy->anim.finished)
-                ReleaseEnemy(pool, enemy);       
+                ReleaseEnemy(pool, enemy);
         }
-        else if (IsOutOfPlay(enemy))
-            ReleaseEnemy(pool, enemy);         
+        
+         if (IsEnemyOutOfPlay(enemy))
+            ReleaseEnemy(pool, enemy);
     }
 }
 
@@ -57,7 +58,8 @@ Enemy *GetEnemy(EnemyPool *pool, Vector2 spawnPos)
     if (enemy == NULL)
         return NULL;
 
-    initEnemy(enemy, pool->atlas, spawnPos);
+    InitEnemy(enemy, pool->atlas, spawnPos);
+    enemy->base.isActive =true;
     return enemy;
 }
 

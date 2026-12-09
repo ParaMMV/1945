@@ -13,10 +13,14 @@
 #include "entities/pools/enemyPool.h"
 #include "helpers/atlas.h"
 #include "game/Background.h"
-#include "entities/Spawner/spawner.h"
+#include "entities/Spawner/enemySpawner.h"
 #include "UI/HUD.h"
 
-typedef enum { STATE_PLAYING, STATE_GAME_OVER } GameState;
+typedef enum
+{
+    STATE_PLAYING,
+    STATE_GAME_OVER
+} GameState;
 
 typedef struct Game
 {
@@ -27,7 +31,6 @@ typedef struct Game
     Player player;
 
     Enemy enemies[10];
-    Upgrade upgrades[10];
     Bullet enemyBullets[10];
 
     BulletPool enemyBulletPool;
@@ -37,8 +40,6 @@ typedef struct Game
     Background background;
 
     Hud hud;
-    
-
 
 } Game;
 

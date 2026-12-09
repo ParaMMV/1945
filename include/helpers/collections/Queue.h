@@ -2,12 +2,13 @@
 #define QUEUE_H
 
 #include <stdbool.h>
-#define MAX_SIZE 5 
+#define MAX_SIZE 5
 
-typedef struct {
-    int items[MAX_SIZE]; 
-    int front;           
-    int rear;           
+typedef struct
+{
+    int items[MAX_SIZE];
+    int front;
+    int rear;
 } Queue;
 
 void initQueue(Queue *q);

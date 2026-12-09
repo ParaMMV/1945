@@ -2,11 +2,15 @@
 #define COLLISION_H
 
 #include "entities/player.h"
-#include "entities/bullet.h"
-#include "entities/enemy.h"
-#include "entities/upgrade.h"
 #include "entities/pools/enemyPool.h"
 
-void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool, Upgrade upgrades[], int upgradeCount);
+/// @brief checks the collision for every entity in the game
+/// @param player 
+/// @param enemiesPool 
+/// @param playerBulletPool 
+/// @param enemyBulletPool 
+/// @param upgrades 
+/// @param upgradeCount 
+void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool);
 
 #endif

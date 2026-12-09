@@ -14,6 +14,7 @@ void LoadAtlas(Atlas *atlas, const char *path)
 
     atlas->regions[SPRITE_EXPLOSION] = (Rectangle){4, 301, 64, 64};
 
+    atlas->regions[SPRITE_WATER] = (Rectangle){269, 369, 30, 30};
     atlas->regions[SPRITE_ISLAND_0] = (Rectangle){104, 500, 63, 64};
     atlas->regions[SPRITE_ISLAND_1] = (Rectangle){168, 500, 63, 64};
     atlas->regions[SPRITE_ISLAND_2] = (Rectangle){234, 500, 63, 64};

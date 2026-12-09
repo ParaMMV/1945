@@ -3,17 +3,35 @@
 
 #include "raylib/raylib.h"
 #include "entities/base/GameObject.h"
+
+/// @brief projectile that travels in a straight line
 typedef struct Bullet
 {
-    GameObject base;   
-    Vector2 direction;
-    float speed;
+    GameObject base;   // base gameobject
+    Vector2 direction; // direction of travel
+    float speed;       // movement speed
 
 } Bullet;
 
-void initBullet(Bullet *bullet, Vector2 spawnPos, Atlas *atlas);
-Bullet createBullet(Vector2 spawnPos, Atlas *atlas);
-void   UpdateBullet(Bullet *bullet, float delta);
-void   DrawBullet(Bullet *bullet);
+/// @brief initializes a bullet as inactive
+/// @param bullet bullet to initialize
+/// @param spawnPos position of the bullet
+/// @param atlas atlas used to set the sprite
+void InitBullet(Bullet *bullet, Vector2 spawnPos, const Atlas *atlas);
+
+/// @brief creates a bullet and returns it
+/// @param spawnPos position of the bullet
+/// @param atlas atlas used to set the sprite
+/// @return the created bullet
+Bullet createBullet(Vector2 spawnPos, const Atlas *atlas);
+
+/// @brief moves the bullet
+/// @param bullet bullet to update
+/// @param delta delta time
+void UpdateBullet(Bullet *bullet, float delta);
+
+/// @brief draws the bullet
+/// @param bullet bullet to draw
+void DrawBullet(Bullet *bullet);
 
 #endif

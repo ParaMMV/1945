@@ -1,18 +1,26 @@
 #include "entities/pools/bulletPool.h"
 
-void InitBulletPool(BulletPool *pool, Atlas *atlas)
+void InitBulletPool(BulletPool *pool, const Atlas *atlas)
 {
     aiv_queue_init(&pool->available);
 
     for (int i = 0; i < MAX_BULLETS; i++)
     {
-        initBullet(&pool->bullets[i], (Vector2){0, 0}, atlas);
+        InitBullet(&pool->bullets[i], (Vector2){0, 0}, atlas);
 
         aiv_queue_enqueue(
             &pool->available,
-            &pool->bullets[i]
-        );
+            &pool->bullets[i]);
     }
+}
+
+bool IsBulletOutOfPlay(const Bullet *bullet)
+{
+    const float margin = 200.f;
+    return bullet->base.position.y + bullet->base.size.y < 0 ||
+           bullet->base.position.y > SCREEN_HEIGHT ||
+           bullet->base.position.x + bullet->base.size.x < -margin ||
+           bullet->base.position.x > SCREEN_WIDTH + margin;
 }
 
 void UpdateBulletPool(BulletPool *pool, float delta)
@@ -26,9 +34,10 @@ void UpdateBulletPool(BulletPool *pool, float delta)
 
         UpdateBullet(bullet, delta);
 
-        if (bullet->base.position.y + bullet->base.size.y < 0 || bullet->base.position.y > SCREEN_HEIGHT ||
-            bullet->base.position.x + bullet->base.size.x < 0 || bullet->base.position.x > SCREEN_WIDTH)
-        ReleaseBullet(pool, bullet);
+        if(IsBulletOutOfPlay(bullet))
+        {
+            ReleaseBullet(pool, bullet);
+        }
     }
 }
 
@@ -53,7 +62,6 @@ Bullet *GetBullet(BulletPool *pool, Vector2 spawnPos, Vector2 direction)
     bullet->base.position = spawnPos;
     bullet->direction = direction;
     bullet->base.isActive = true;
-
 
     return bullet;
 }

@@ -1,20 +1,20 @@
 #include "entities/bullet.h"
 
-void initBullet(Bullet *bullet, Vector2 spawnPos, Atlas *atlas)
+void InitBullet(Bullet *bullet, Vector2 spawnPos, const Atlas *atlas)
 {
-     GameObjectInit(&bullet->base, spawnPos, (Vector2){31, 31});
-    bullet->base.isActive = false;   
-    bullet->base.tint = YELLOW;     
+    GameObjectInit(&bullet->base, spawnPos, (Vector2){31, 31});
+    bullet->base.isActive = false;
+    bullet->base.tint = YELLOW;
     bullet->speed = 750.f;
-    bullet->direction = (Vector2){0,-1};
+    bullet->direction = (Vector2){0, -1};
 
     GameObjectSetSprite(&bullet->base, atlas, SPRITE_BULLET);
 }
 
-Bullet createBullet(Vector2 spawnPos, Atlas *atlas)
+Bullet createBullet(Vector2 spawnPos, const Atlas *atlas)
 {
     Bullet bullet = {0};
-    initBullet(&bullet, spawnPos, atlas);
+    InitBullet(&bullet, spawnPos, atlas);
     return bullet;
 }
 

@@ -1,12 +1,11 @@
 #include "game/Background.h"
 
-void InitBackground(Background *bg, const Atlas *atlas, Rectangle tile,
-                    Vector2 tileSize, float scrollSpeed)
+void InitBackground(Background *bg, const Atlas *atlas)
 {
     bg->atlas = atlas;
-    bg->tile = tile;
-    bg->tileSize = tileSize;
-    bg->scrollSpeed = scrollSpeed;
+    bg->tile = atlas->regions[SPRITE_WATER];
+    bg->tileSize = (Vector2){30,30};
+    bg->scrollSpeed = 60.f;
     bg->offset = 0.f;
 
     aiv_list_init(&bg->islands);
@@ -29,16 +28,21 @@ void SetIslands(Background *bg, float scale, float speedFactor, float spawnInter
 static void SpawnIsland(Background *bg)
 {
     GameObject *go = malloc(sizeof *go);
-    if (!go) { TraceLog(LOG_ERROR, "island alloc failed"); return; }
+    if (!go)
+    {
+        TraceLog(LOG_ERROR, "island alloc failed");
+        return;
+    }
 
     SpriteId id = SPRITE_ISLAND_0 + GetRandomValue(0, ISLAND_TYPES - 1);
     Rectangle src = bg->atlas->regions[id];
 
     int maxX = SCREEN_WIDTH - 63;
-    if (maxX < 0) maxX = 0;
-    Vector2 pos = { (float)GetRandomValue(0, maxX), -63};
+    if (maxX < 0)
+        maxX = 0;
+    Vector2 pos = {(float)GetRandomValue(0, maxX), -63};
 
-    GameObjectInit(go, pos, (Vector2){63,63});
+    GameObjectInit(go, pos, (Vector2){63, 63});
     GameObjectSetSprite(go, bg->atlas, id);
     aiv_list_add(&bg->islands, go);
 }
@@ -63,9 +67,9 @@ void UpdateBackground(Background *bg, float delta)
         GameObject *go = n->data;
         go->position.y += speed * delta;
 
-        aiv_list_node_t *next = n->next;       // save before a possible removal
+        aiv_list_node_t *next = n->next; // save before a possible removal
         if (go->position.y > SCREEN_HEIGHT)
-            free(aiv_list_remove_after(&bg->islands, prev));   // prev stays the same
+            free(aiv_list_remove_after(&bg->islands, prev)); // prev stays the same
         else
             prev = n;
         n = next;
@@ -80,7 +84,7 @@ void DrawBackground(const Background *bg)
     {
         for (float x = 0; x < SCREEN_WIDTH; x += bg->tileSize.x)
         {
-            Rectangle dst = { x, floorf(y), bg->tileSize.x, bg->tileSize.y };
+            Rectangle dst = {x, floorf(y), bg->tileSize.x, bg->tileSize.y};
             DrawTexturePro(tex, bg->tile, dst, (Vector2){0, 0}, 0.f, WHITE);
         }
     }
@@ -92,6 +96,6 @@ void DrawBackground(const Background *bg)
 void UnloadBackground(Background *bg)
 {
     while (!aiv_list_is_empty(&bg->islands))
-        free(aiv_list_remove_after(&bg->islands, NULL));   // free each island
+        free(aiv_list_remove_after(&bg->islands, NULL)); // free each island
     aiv_list_destroy(&bg->islands);
 }

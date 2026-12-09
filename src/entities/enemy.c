@@ -1,15 +1,15 @@
 #include "entities/enemy.h"
 #include <stdio.h>
 
-void initEnemy(Enemy *enemy, const Atlas *atlas, Vector2 pos)
+void InitEnemy(Enemy *enemy, const Atlas *atlas, Vector2 pos)
 {
     GameObjectInit(&enemy->base, pos, (Vector2){31, 31});
     enemy->speed = 80.f;
     enemy->shootingOffset = (Vector2){Vector2Scale(enemy->base.size, 0.3f).x, 0};
-    enemy->base.isActive = true;
+    enemy->base.isActive = false;
     enemy->direction = (Vector2){0, 1};
     enemy->bulletTimer = 0.0f;
-    enemy->isDead= false;
+    enemy->isDead = false;
     enemy->atlas = atlas;
 
     GameObjectSetSprite(&enemy->base, atlas, SPRITE_ENEMY);
@@ -33,7 +33,7 @@ void UpdateEnemy(Enemy *enemy, BulletPool *pool, float delta)
     if (enemy->bulletTimer >= 2)
     {
         PlaySfx(SFX_SHOT);
-        shootEnemyBullet(enemy, pool);
+        ShootEnemyBullet(enemy, pool);
         enemy->bulletTimer = 0;
     }
 }
@@ -51,7 +51,7 @@ void EnemyDeath(Enemy *enemy)
     BecomeExplosion(&enemy->base, &enemy->anim, enemy->atlas);
 }
 
-void shootEnemyBullet(Enemy *enemy, BulletPool *pool)
+void ShootEnemyBullet(Enemy *enemy, BulletPool *pool)
 {
     GetBullet(pool, enemy->base.position, enemy->direction);
 }

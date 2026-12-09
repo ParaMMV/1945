@@ -6,7 +6,7 @@
 
 typedef struct Hud
 {
-    const Atlas *atlas;  
+    const Atlas *atlas;
 } Hud;
 
 void InitHud(Hud *hud, const Atlas *atlas);

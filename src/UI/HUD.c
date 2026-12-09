@@ -62,5 +62,5 @@ void DrawHud(const Hud *hud, const Player *p)
         logoW,
         logoH};
 
-    DrawTexturePro(hud->atlas->texture,logoSrc,logoDst,(Vector2){0, 0},0.0f,WHITE);
+    DrawTexturePro(hud->atlas->texture, logoSrc, logoDst, (Vector2){0, 0}, 0.0f, WHITE);
 }

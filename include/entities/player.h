@@ -11,32 +11,53 @@
 #include "helpers/SoundManager.h"
 #include "entities/explosion.h"
 
-#define PLAYER_SIZE ((Vector2){64, 64})
+#define PLAYER_SIZE ((Vector2){64, 64}) // on-screen size of the player
 
+/// @brief player ship controlled with the keyboard
 typedef struct Player
 {
-    GameObject base;
-    float speed;
-    Vector2 direction;
+    GameObject base;        // base gameobject
+    float speed;            // movement speed
+    Vector2 direction;      // direction bullets travel in
 
-    bool canShoot;
-    float invulnTimer;
-    Vector2 shootingOffset;
-    Animator anim;
-    const Atlas *atlas;
+    bool canShoot;          // true if the player is allowed to shoot
+    float invulnTimer;      // time left of invulnerability
+    Vector2 shootingOffset; // offset where bullets spawn
+    Animator anim;          // sprite animation
+    const Atlas *atlas;     // atlas used for sprites
 
-    int health;
-    int maxHealth;
-    int lives;
-    bool isDead;
-    int score;
+    int health;             // current health
+    int maxHealth;          // health after a respawn
+    int lives;              // remaining lives
+    bool isDead;            // true while the explosion plays
+    int score;              // current score
 } Player;
 
-void initPlayer(Player *player, const Atlas *atlas);
+/// @brief initializes the player at the center of the screen
+/// @param player player to initialize
+/// @param atlas atlas used to set the sprite
+void InitPlayer(Player *player, const Atlas *atlas);
+
+/// @brief handles input, movement, shooting, respawn and animation
+/// @param player player to update
+/// @param pool bullet pool used to shoot
+/// @param delta delta time
 void UpdatePlayer(Player *player, BulletPool *pool, float delta);
+
+/// @brief draws the player, blinking while invulnerable
+/// @param player player to draw
 void DrawPlayer(Player *player);
+
 static void RespawnPlayer(Player *player);
-void shootBullet(Player *player, BulletPool *pool);
-void TakeDamage(Player *player, int amount);
+
+/// @brief shoots a bullet from the player
+/// @param player player that shoots
+/// @param pool bullet pool the bullet is taken from
+void ShootBullet(Player *player, BulletPool *pool);
+
+/// @brief damages the player, ignored while dead or invulnerable
+/// @param player player to damage
+/// @param amount health to remove
+void PlayerTakeDamage(Player *player, int amount);
 
 #endif

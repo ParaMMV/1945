@@ -1,9 +1,7 @@
 
 #include "entities/base/collision.h"
-#include "entities/base/GameObject.h"
-#include "game/GameConfig.h"
 
-void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool, Upgrade upgrades[], int upgradeCount)
+void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool)
 {
     // Player bullets vs enemies and enemy bullets
     for (int i = 0; i < MAX_BULLETS; i++)
@@ -19,10 +17,10 @@ void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *player
             if (!enemiesPool->enemies[e].base.isActive)
                 continue;
 
-            if (GameObjectsCollide(&pb->base,&enemiesPool->enemies[e].base))
+            if (GameObjectsCollide(&pb->base, &enemiesPool->enemies[e].base))
             {
                 player->score += 100;
-                EnemyDeath(&enemiesPool->enemies[e]); 
+                EnemyDeath(&enemiesPool->enemies[e]);
                 ReleaseBullet(playerBulletPool, pb);
                 break;
             }
@@ -59,7 +57,7 @@ void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *player
         if (GameObjectsCollide(&eb->base, &player->base))
         {
             ReleaseBullet(enemyBulletPool, eb);
-            TakeDamage(player, 10);
+            PlayerTakeDamage(player, 10);
         }
     }
 
@@ -71,30 +69,8 @@ void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *player
 
         if (GameObjectsCollide(&enemiesPool->enemies[e].base, &player->base))
         {
-            TakeDamage(player, 50);
-        }
-    }
-
-    // Upgrades vs player
-    for (int u = 0; u < upgradeCount; u++)
-    {
-        if (!upgrades[u].base.isActive)
-            continue;
-
-        if (GameObjectsCollide(&upgrades[u].base, &player->base))
-        {
-            upgrades[u].base.isActive = false;
-
-            switch (upgrades[u].type)
-            {
-                case UPGRADE_HEALTH:
-                    player->health++;
-                    break;
-
-                case UPGRADE_FIRE_RATE:
-                    // Apply fire rate upgrade
-                    break;
-            }
+            PlayerTakeDamage(player, 50);
+            EnemyDeath(&enemiesPool->enemies[e]);
         }
     }
 }
