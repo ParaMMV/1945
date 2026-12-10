@@ -23,10 +23,12 @@
 *.lo
 
 # Shared objects (inc. Windows DLLs)
-*.dll
 *.so
 *.so.*
 *.dylib
+
+# Keep raylib runtime DLL
+!/lib/raylib.dll
 
 # Executables
 *.exe
