@@ -35,12 +35,6 @@ add_custom_command(
     ${CMAKE_SOURCE_DIR}/resources $<TARGET_FILE_DIR:1945>/resources
 )
 
-add_custom_command(
-    TARGET 1945 POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    ${CMAKE_SOURCE_DIR}/lib/raylib.dll $<TARGET_FILE_DIR:1945>
-)
-
 # --------------------------------
 # TESTING
 # --------------------------------
