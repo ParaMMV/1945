@@ -53,7 +53,7 @@ void UpdateBackground(Background *bg, float delta)
         SpawnIsland(bg);
     }
 
-    // move every island and remove the ones that left the screen, in one pass
+    // move every island
     float speed = bg->scrollSpeed * bg->islandSpeedFactor;
 
     aiv_list_node_t *prev = NULL, *n = bg->islands.head;
@@ -62,8 +62,8 @@ void UpdateBackground(Background *bg, float delta)
         GameObject *go = n->data;
         go->position.y += speed * delta;
 
-        aiv_list_node_t *next = n->next; // save before a possible removal
-        if (go->position.y > SCREEN_HEIGHT)
+        aiv_list_node_t *next = n->next; // always save before removing
+        if (go->position.y > SCREEN_HEIGHT) // remove the island that left the screen
             free(aiv_list_remove_after(&bg->islands, prev));
         else
             prev = n;

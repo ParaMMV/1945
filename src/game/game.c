@@ -20,7 +20,7 @@ void StartRun(Game *game)
     DestroyEnemyPool(&game->enemyPool);
 
     game->state = STATE_PLAYING;
-    PlayMusic(MUSIC_MENU);
+    PlayMusic(MUSIC_GAME);
 
     InitPlayer(&game->player, &game->atlas);
     InitBulletPool(&game->playerBulletPool, &game->atlas);
@@ -44,7 +44,11 @@ void UpdatePlaying(Game *game, float delta)
 
     HandleCollisions(&game->player, &game->enemyPool, &game->playerBulletPool,&game->enemyBulletPool);
     if (game->player.lives <= 0 && !game->player.isDead)
+    {
+         PlaySfx(SFX_GAMEOVER);
         game->state = STATE_GAME_OVER;
+    }
+       
 }
 
 void UpdateGame(Game *game, float delta)
@@ -94,31 +98,3 @@ void UnloadGame(Game *game)
 
     ShutdownAudio();
 }
-
-// int main(void)
-// {
-//     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Shooter");
-//     ChangeDirectory(GetApplicationDirectory()); //used to get the active directory
-//     SetTargetFPS(GetMonitorRefreshRate(0)); //adapts the window screen to use the monitor refresh rate
-
-//     Game game = {0};
-
-//     InitGame(&game);
-
-//     while (!WindowShouldClose())
-//     {
-//         float delta = GetFrameTime();
-
-//         UpdateGame(&game, delta);
-
-//         BeginDrawing();
-//         DrawGame(&game);
-//         EndDrawing();
-//     }
-
-//     UnloadGame(&game); //unloads all the loaded resources
-
-//     CloseWindow();
-
-//     return 0;
-// }

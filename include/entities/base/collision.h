@@ -9,8 +9,6 @@
 /// @param enemiesPool 
 /// @param playerBulletPool 
 /// @param enemyBulletPool 
-/// @param upgrades 
-/// @param upgradeCount 
 void HandleCollisions(Player *player, EnemyPool *enemiesPool, BulletPool *playerBulletPool, BulletPool *enemyBulletPool);
 
 #endif

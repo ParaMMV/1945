@@ -9,7 +9,7 @@ void InitSpawner(Spawner *sp, EnemyPool *pool, Vector2 objectSize, float interva
     sp->interval = interval;
 }
 
-void SpawnObject(Spawner *sp)
+void SpawnEnemy(Spawner *sp)
 {
     int maxX = SCREEN_WIDTH - (int)sp->objectSize.x;
     if (maxX < 0)
@@ -26,6 +26,6 @@ void UpdateSpawner(Spawner *sp, float delta)
     if (sp->timer >= sp->interval)
     {
         sp->timer -= sp->interval;
-        SpawnObject(sp);
+        SpawnEnemy(sp);
     }
 }

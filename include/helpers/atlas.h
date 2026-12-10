@@ -6,21 +6,19 @@
 /// @brief ids of the sprites stored in the atlas
 typedef enum SpriteId
 {
-    SPRITE_PLAYER,            // player ship
-    SPRITE_BULLET,            // bullet
-    SPRITE_ENEMY,             // enemy ship
-    SPRITE_UPGRADE_HEALTH,    // health upgrade
-    SPRITE_UPGRADE_FIRE_RATE, // fire rate upgrade
-    SPRITE_EXPLOSION,         // first frame of the explosion
+    SPRITE_PLAYER,            
+    SPRITE_BULLET,            
+    SPRITE_ENEMY,             
+    SPRITE_EXPLOSION,         
 
-    SPRITE_WATER,             // water tile
-    SPRITE_ISLAND_0,          // island variant 0
-    SPRITE_ISLAND_1,          // island variant 1
-    SPRITE_ISLAND_2,          // island variant 2
+    SPRITE_WATER,            
+    SPRITE_ISLAND_0,       
+    SPRITE_ISLAND_1,          
+    SPRITE_ISLAND_2,         
 
-    SPRITE_LIFE_ICON,         // life icon in the HUD
-    SPRITE_GAME_LOGO,         // game logo
-    SPRITE_COUNT              // number of sprites, keep last
+    SPRITE_LIFE_ICON,        
+    SPRITE_GAME_LOGO,
+    SPRITE_COUNT            
 } SpriteId;
 
 /// @brief texture and the regions of each sprite inside it

@@ -26,7 +26,7 @@ typedef struct Animator
 /// @param loop true to repeat the animation
 void AnimatorSet(Animator *a, const Rectangle *frames, int count, float fps, bool loop);
 
-/// @brief sets the animation from a row of equally sized frames and restarts it
+/// @brief sets the animation from a row of equally sized frames
 /// @param a animator to set
 /// @param base source rectangle of the first frame
 /// @param spacing pixels between frames

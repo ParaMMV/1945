@@ -52,25 +52,24 @@ bool GameObjectsCollide(const GameObject *a, const GameObject *b)
 {
     if (!go->isActive) return;
 
-    if (go->texture.id == 0)   // debug
+    if (go->texture.id == 0)   // debug rectangle
     {
         DrawRectanglePro(GameObjectRect(go), (Vector2){0, 0}, 0.f, go->tint);
         return;
     }
 
 
-    Rectangle src = go->source;
+    Rectangle src = go->source; // portion of the texture from which we retrieve our sprite
     if (src.width == 0 || src.height == 0)
         src = (Rectangle){ 0, 0, (float)go->texture.width, (float)go->texture.height };
 
-    // Rotate around the center: move the destination to the center, set origin to half size
     Rectangle dst = {
         go->position.x + go->size.x / 2,
         go->position.y + go->size.y / 2,
         go->size.x,
         go->size.y
     };
-    Vector2 origin = { go->size.x / 2, go->size.y / 2 };
+    Vector2 origin = { go->size.x / 2, go->size.y / 2 }; // the pivot
 
     DrawTexturePro(go->texture, src, dst, origin, 0.f, go->tint);
 }

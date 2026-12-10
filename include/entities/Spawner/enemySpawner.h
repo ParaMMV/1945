@@ -27,6 +27,6 @@ void UpdateSpawner(Spawner *sp, float delta);
 
 /// @brief spawns one enemy at a random x position above the screen
 /// @param sp spawner to use
-void SpawnObject(Spawner *sp);
+void SpawnEnemy(Spawner *sp);
 
 #endif

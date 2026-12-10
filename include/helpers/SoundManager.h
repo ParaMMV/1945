@@ -9,18 +9,18 @@
 /// @brief ids of the sound effects
 typedef enum SfxId
 {
-    SFX_EXPLOSION, // explosion
-    SFX_GAMEOVER,  // game over
-    SFX_SHOT,      // shot
-    SFX_COUNT      // number of sfx, keep last
+    SFX_EXPLOSION, 
+    SFX_GAMEOVER,  
+    SFX_SHOT,      
+    SFX_COUNT      // number of sfx
 } SfxId;
 
 /// @brief ids of the music tracks
 typedef enum MusicId
 {
-    MUSIC_GAME, // in-game music
-    MUSIC_MENU, // menu music
-    MUSIC_COUNT // number of tracks, keep last
+    MUSIC_GAME, 
+    MUSIC_MENU, 
+    MUSIC_COUNT // number of tracks
 } MusicId;
 
 /// @brief a sound effect with several voices so it can overlap itself

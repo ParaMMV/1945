@@ -35,8 +35,8 @@ void UpdateEnemyPool(EnemyPool *pool, BulletPool *bulletPool, float delta)
             if (enemy->anim.finished)
                 ReleaseEnemy(pool, enemy);
         }
-        
-         if (IsEnemyOutOfPlay(enemy))
+
+        if (IsEnemyOutOfPlay(enemy))
             ReleaseEnemy(pool, enemy);
     }
 }
@@ -52,6 +52,7 @@ void DrawEnemyPool(EnemyPool *pool)
     }
 }
 
+//spawns enemy
 Enemy *GetEnemy(EnemyPool *pool, Vector2 spawnPos)
 {
     Enemy *enemy = aiv_queue_dequeue(&pool->available);
@@ -59,14 +60,8 @@ Enemy *GetEnemy(EnemyPool *pool, Vector2 spawnPos)
         return NULL;
 
     InitEnemy(enemy, pool->atlas, spawnPos);
-    enemy->base.isActive =true;
+    enemy->base.isActive = true;
     return enemy;
-}
-
-GameObject *SpawnEnemyFn(void *pool, Vector2 pos)
-{
-    Enemy *e = GetEnemy((EnemyPool *)pool, pos);
-    return e ? &e->base : NULL;
 }
 
 void ReleaseEnemy(EnemyPool *pool, Enemy *enemy)
