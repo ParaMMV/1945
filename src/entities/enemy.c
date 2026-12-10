@@ -7,6 +7,7 @@ void InitEnemy(Enemy *enemy, const Atlas *atlas, Vector2 pos)
     enemy->speed = ENEMY_SPEED;
     enemy->shootingOffset = (Vector2){Vector2Scale(enemy->base.size, ENEMY_SHOOTOFFSET_SCALE).x, 0};
     enemy->base.isActive = false;
+    enemy->base.isSolid = true;
     enemy->direction = (Vector2){0, 1};
     enemy->bulletTimer = 0.0f;
     enemy->isDead = false;

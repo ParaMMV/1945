@@ -4,9 +4,11 @@ void InitBullet(Bullet *bullet, Vector2 spawnPos, const Atlas *atlas)
 {
     GameObjectInit(&bullet->base, spawnPos, BULLET_SIZE);
     bullet->base.isActive = false;
+    bullet->base.isSolid = true;
     bullet->base.tint = YELLOW;
     bullet->speed = BULLET_SPEED;
     bullet->direction = (Vector2){0, -1};
+    
 
     GameObjectSetSprite(&bullet->base, atlas, SPRITE_BULLET);
 }

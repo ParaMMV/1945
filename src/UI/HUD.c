@@ -40,9 +40,9 @@ void DrawHud(const Hud *hud, const Player *p)
 
     Rectangle bar = HudRect(area, 0.03f, 0.58f, 0.18f, 0.25f);
     DrawRectangleRec(bar, BLACK);
-    DrawRectangle((int)bar.x, (int)bar.y, (int)(bar.width * ratio), (int)bar.height,
+    DrawRectangle((int)bar.x, (int)bar.y+1, (int)(bar.width * ratio), (int)bar.height,
                   ratio > 0.3f ? GREEN : RED); //if the health is low, the colour changes
-    DrawRectangleLinesEx(bar, 1.f, GRAY);
+    DrawRectangleLinesEx(bar, 2.f, GRAY);
 
     //Score Text
     int fontSize = (int)(area.height * 0.30f);

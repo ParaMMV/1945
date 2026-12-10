@@ -11,6 +11,7 @@ void InitPlayer(Player *player, const Atlas *atlas)
     player->health = player->maxHealth;
     player->lives = PLAYER_LIVES;
     player->isDead = false;
+    player->base.isSolid=true;
     player->score = 0;
     player->atlas = atlas;
 
@@ -114,7 +115,6 @@ void DrawPlayer(Player *player)
 {
 
         if (player->invulnTimer > 0.f && ((int)(player->invulnTimer * 10) % 2 == 0))// makes player bilnk when hit
-
         return;
 
     GameObjectDraw(&player->base);

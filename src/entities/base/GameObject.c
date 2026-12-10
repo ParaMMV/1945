@@ -44,7 +44,7 @@ Rectangle GameObjectRect(const GameObject *go)
 
 bool GameObjectsCollide(const GameObject *a, const GameObject *b)
 {
-    return a->isActive && b->isActive &&
+    return (a->isActive && a->isSolid) && (b->isActive && b->isSolid) &&
            CheckCollisionRecs(GameObjectHitbox(a), GameObjectHitbox(b));
 }
 
