@@ -3,6 +3,8 @@
 
 test your flight skills against the enemy forces and try to get the highest score you can!
 
+https://github.com/user-attachments/assets/f167c25f-9cba-4e1f-8cb1-eb6a106fbd9e
+
 ## USER GUIDE:
 Controls:
 
@@ -51,5 +53,5 @@ The project is organized into separate modules to keep the code maintainable and
 
 - Game Development (and Bugs) - Davide Paratici  
 - Sprite atlas - Federico de Felici (professor), Lorenzo De Martino (Polished Atlas)  
-- Unit Testing Framework (Clove Unit) - Federico de Felici(https://github.com/fdefelici/clove-unit)  
+- Unit Testing Framework (Clove Unit) - Federico de Felici (https://github.com/fdefelici/clove-unit)  
 - Music & Sound Effects - Pixabay (https://pixabay.com/sound-effects/)  
