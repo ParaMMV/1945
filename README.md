@@ -3,6 +3,8 @@
 
 test your flight skills against the enemy forces and try to get the highest score you can!
 
+https://github.com/user-attachments/assets/f167c25f-9cba-4e1f-8cb1-eb6a106fbd9e
+
 ## USER GUIDE:
 Controls:
 
