@@ -27,8 +27,10 @@
 *.so.*
 *.dylib
 
-# Keep raylib runtime DLL
+# Keep raylib files
 !/lib/raylib.dll
+!/lib/raylib.lib
+!/lib/raylibdll.lib
 
 # Executables
 *.exe
