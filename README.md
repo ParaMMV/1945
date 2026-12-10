@@ -14,11 +14,12 @@ Spacebar - Shoot
 
 Developer Guidelines
 
---------Requirements--------  
+--------Requirements--------     
+    
     -C compiler supporting C99 or later.
     -Raylib.
     -Clove Unit Testing framework (if running the unit tests).
-
+    
 -------Building and Running--------
 
     -Clone or download the repository.
