@@ -3,22 +3,22 @@
 void InitPlayer(Player *player, const Atlas *atlas)
 {
     GameObjectInit(&player->base, (Vector2){SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f}, PLAYER_SIZE);
-    player->speed = 300.f;
+    player->speed = PLAYER_SPEED;
     player->canShoot = true;
     player->invulnTimer = 0.f;
     player->direction = (Vector2){0, -1};
-    player->maxHealth = 100;
+    player->maxHealth = PLAYER_MAXHEALTH;
     player->health = player->maxHealth;
-    player->lives = 3;
+    player->lives = PLAYER_LIVES;
     player->isDead = false;
     player->score = 0;
     player->atlas = atlas;
 
     GameObjectSetSprite(&player->base, atlas, SPRITE_PLAYER);
 
-    player->shootingOffset = (Vector2){Vector2Scale(player->base.size, 0.25f).x, 0};
+    player->shootingOffset = (Vector2){Vector2Scale(player->base.size, PLAYER_SHOOTOFFSET_SCALE).x, 0};
 
-    AnimatorSetRow(&player->anim, &player->base.source, 2, 3, 16, true);
+    AnimatorSetRow(&player->anim, &player->base.source, PLAYER_ATLAS_SPACING, PLAYER_ANIMATION_FRAMES, PLAYER_ANIMATION_FPS, true);
 }
 
 void ShootBullet(Player *player, BulletPool *pool)
@@ -37,14 +37,14 @@ void PlayerTakeDamage(Player *player, int amount)
 
     if (player->health > 0)
     {
-        player->invulnTimer = 3.0f; // survived: short grace period
+        player->invulnTimer = PLAYER_INVUL_LENGTH; //gives invicibility time to the player after respawning
         return;
     }
 
     player->health = 0;
     player->lives--;
     player->isDead = true;
-    player->invulnTimer = 0.f; // so the explosion isn't hidden by the blink
+    player->invulnTimer = 0.f; //hides the blink effect on the explosion
     BecomeExplosion(&player->base, &player->anim, player->atlas);
 }
 
@@ -56,10 +56,10 @@ void RespawnPlayer(Player *player)
     player->base.isSolid = true;
 
     GameObjectSetSprite(&player->base, player->atlas, SPRITE_PLAYER);
-    AnimatorSetRow(&player->anim, &player->base.source, 2, 3, 16, true);
+    AnimatorSetRow(&player->anim, &player->base.source, PLAYER_ATLAS_SPACING, PLAYER_ANIMATION_FRAMES, PLAYER_ANIMATION_FPS, true);
 
     player->health = player->maxHealth;
-    player->invulnTimer = 2.0f;
+    player->invulnTimer = 3.0f;
 }
 
 static void ClampToPlayfield(Player *p)
@@ -86,7 +86,7 @@ void UpdatePlayer(Player *player, BulletPool *pool, float delta)
         return;
     }
 
-    if (player->invulnTimer <= 0.f)
+    if (player->invulnTimer <= 0.f) //the player can move ONLY if they haven't been hit recently
     {
 
         if (IsKeyDown(KEY_LEFT))
@@ -113,8 +113,7 @@ void UpdatePlayer(Player *player, BulletPool *pool, float delta)
 void DrawPlayer(Player *player)
 {
 
-    // makes player bilnk when hit
-    if (player->invulnTimer > 0.f && ((int)(player->invulnTimer * 10) % 2 == 0))
+        if (player->invulnTimer > 0.f && ((int)(player->invulnTimer * 10) % 2 == 0))// makes player bilnk when hit
 
         return;
 

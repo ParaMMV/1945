@@ -6,8 +6,8 @@
 #include "helpers/atlas.h"
 #include "helpers/SoundManager.h"
 
-#define EXPLOSION_FRAMES 7    // number of frames in the animation
-#define EXPLOSION_SPACING 2   // pixels between frames in the atlas
+#define EXPLOSION_FRAMES 7    // number of frames in the anim
+#define EXPLOSION_SPACING 2   //spacing used to skip the border inbetween the Atlas Frames
 #define EXPLOSION_FPS 20.f    // animation speed
 
 /// @brief turns a gameobject into an explosion

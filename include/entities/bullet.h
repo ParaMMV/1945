@@ -4,6 +4,9 @@
 #include "raylib/raylib.h"
 #include "entities/base/GameObject.h"
 
+#define BULLET_SIZE (Vector2){31,31}    //size of the bullet
+#define BULLET_SPEED 750.f  //speed of the bullet
+
 /// @brief projectile that travels in a straight line
 typedef struct Bullet
 {

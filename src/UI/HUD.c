@@ -17,13 +17,14 @@ void DrawHud(const Hud *hud, const Player *p)
 {
     const Rectangle area = {0, HUD_TOP, SCREEN_WIDTH, HUD_HEIGHT};
 
-    // panel
+    // drawing the hud panel
     DrawRectangleRec(area, (Color){45, 45, 45, 255});
 
     Rectangle src = hud->atlas->regions[SPRITE_LIFE_ICON];
     float iconH = area.height * 0.40f;
     float iconW = iconH * (src.width / src.height);
-    for (int i = 0; i < p->lives; i++)
+    
+    for (int i = 0; i < p->lives; i++)  //Draw the life icons
     {
         Rectangle dst = {area.x + area.width * 0.03f + i * iconW * 1.2f,
                          area.y + area.height * 0.10f, iconW, iconH};
@@ -40,17 +41,17 @@ void DrawHud(const Hud *hud, const Player *p)
     Rectangle bar = HudRect(area, 0.03f, 0.58f, 0.18f, 0.25f);
     DrawRectangleRec(bar, BLACK);
     DrawRectangle((int)bar.x, (int)bar.y, (int)(bar.width * ratio), (int)bar.height,
-                  ratio > 0.3f ? GREEN : RED);
-    DrawRectangleLinesEx(bar, 2.f, GRAY);
+                  ratio > 0.3f ? GREEN : RED); //if the health is low, the colour changes
+    DrawRectangleLinesEx(bar, 1.f, GRAY);
 
-    // score: text size is a fraction of the HUD height
+    //Score Text
     int fontSize = (int)(area.height * 0.30f);
     Rectangle label = HudRect(area, 0.35f, 0.12f, 0, 0);
     Rectangle value = HudRect(area, 0.35f, 0.50f, 0, 0);
     DrawText("SCORE:", (int)label.x, (int)label.y, fontSize, ORANGE);
     DrawText(TextFormat("%06d", p->score), (int)value.x, (int)value.y, fontSize, YELLOW);
 
-    // Right-side image (1945 logo / aircraft)
+    // Game Logo
     Rectangle logoSrc = hud->atlas->regions[SPRITE_GAME_LOGO];
 
     float logoH = area.height * 0.90f;

@@ -12,6 +12,16 @@
 #include "entities/explosion.h"
 
 #define PLAYER_SIZE ((Vector2){64, 64}) // on-screen size of the player
+#define PLAYER_SPEED 300.f  //Player movement speed
+#define PLAYER_MAXHEALTH 100    //max health that the player can have
+#define PLAYER_LIVES 1  //number of lives for the player
+#define PLAYER_INVUL_LENGTH 3.0f    //Time for which the player is invulnerable after being hit
+
+#define PLAYER_SHOOTOFFSET_SCALE 0.25f 
+
+#define PLAYER_ATLAS_SPACING 2  //spacing used to skip the border inbetween the Atlas Frames
+#define PLAYER_ANIMATION_FRAMES 3   //number of frames in the anim
+#define PLAYER_ANIMATION_FPS 16 //anim speed
 
 /// @brief player ship controlled with the keyboard
 typedef struct Player

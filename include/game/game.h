@@ -16,38 +16,51 @@
 #include "entities/Spawner/enemySpawner.h"
 #include "UI/HUD.h"
 
+/// @brief states of the game
 typedef enum
 {
-    STATE_PLAYING,
-    STATE_GAME_OVER
+    STATE_PLAYING,   // run in progress
+    STATE_GAME_OVER  // waiting for ENTER to restart
 } GameState;
 
+/// @brief holds everything the game needs
 typedef struct Game
 {
-    GameState state;
+    GameState state;               // current state
 
-    Atlas atlas;
+    Atlas atlas;                   // texture atlas
 
-    Player player;
+    Player player;                 // the player
 
-    Enemy enemies[10];
-    Bullet enemyBullets[10];
+    BulletPool enemyBulletPool;    // bullets shot by enemies
+    BulletPool playerBulletPool;   // bullets shot by the player
+    Spawner enemySpawner;          // spawns enemies
+    EnemyPool enemyPool;           // all enemies
+    Background background;         // scrolling background
 
-    BulletPool enemyBulletPool;
-    BulletPool playerBulletPool;
-    Spawner enemySpawner;
-    EnemyPool enemyPool;
-    Background background;
-
-    Hud hud;
+    Hud hud;                       // user interface
 
 } Game;
 
 static void StartRun(Game *game);
+
+/// @brief initializes the game, call once after InitWindow
+/// @param game game to initialize
 void InitGame(Game *game);
+
+/// @brief updates the game based on its state
+/// @param game game to update
+/// @param delta delta time
 void UpdateGame(Game *game, float delta);
+
 static void UpdatePlaying(Game *game, float delta);
+
+/// @brief draws the game
+/// @param game game to draw
 void DrawGame(Game *game);
+
+/// @brief frees everything the game owns
+/// @param game game to unload
 void UnloadGame(Game *game);
 
 #endif

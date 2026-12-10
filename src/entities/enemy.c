@@ -3,9 +3,9 @@
 
 void InitEnemy(Enemy *enemy, const Atlas *atlas, Vector2 pos)
 {
-    GameObjectInit(&enemy->base, pos, (Vector2){31, 31});
-    enemy->speed = 80.f;
-    enemy->shootingOffset = (Vector2){Vector2Scale(enemy->base.size, 0.3f).x, 0};
+    GameObjectInit(&enemy->base, pos, ENEMY_SIZE);
+    enemy->speed = ENEMY_SPEED;
+    enemy->shootingOffset = (Vector2){Vector2Scale(enemy->base.size, ENEMY_SHOOTOFFSET_SCALE).x, 0};
     enemy->base.isActive = false;
     enemy->direction = (Vector2){0, 1};
     enemy->bulletTimer = 0.0f;
@@ -13,11 +13,12 @@ void InitEnemy(Enemy *enemy, const Atlas *atlas, Vector2 pos)
     enemy->atlas = atlas;
 
     GameObjectSetSprite(&enemy->base, atlas, SPRITE_ENEMY);
-    AnimatorSetRow(&enemy->anim, &enemy->base.source, 2, 3, 16, true);
+    AnimatorSetRow(&enemy->anim, &enemy->base.source, ENEMY_ATLAS_SPACING, ENEMY_ANIMATION_FRAMES, ENEMY_ANIMATION_FPS, true);
 }
 
 void UpdateEnemy(Enemy *enemy, BulletPool *pool, float delta)
 {
+    //if the enemy is dead, i only update the animator to make the explosion run its course
     if (enemy->isDead)
     {
         AnimatorUpdate(&enemy->anim, delta, &enemy->base.source);
@@ -30,7 +31,8 @@ void UpdateEnemy(Enemy *enemy, BulletPool *pool, float delta)
 
     enemy->bulletTimer += delta;
 
-    if (enemy->bulletTimer >= 2)
+    //shoots when the timer reaches the desired value
+    if (enemy->bulletTimer >= ENEMY_NXTSHOT_TIME)
     {
         PlaySfx(SFX_SHOT);
         ShootEnemyBullet(enemy, pool);
@@ -45,8 +47,10 @@ void DrawEnemy(Enemy *enemy)
 
 void EnemyDeath(Enemy *enemy)
 {
+    //if the enemy is already dead/dying, skip
     if (enemy->isDead)
         return;
+    //turn the enemy into an explosion
     enemy->isDead = true;
     BecomeExplosion(&enemy->base, &enemy->anim, enemy->atlas);
 }

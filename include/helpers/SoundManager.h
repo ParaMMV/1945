@@ -1,40 +1,43 @@
-// typedef enum SfxId { SFX_GAMEMUSIC, SFX_MENUMUSIC, SFX_EXPLOSION, SFX_GAMEOVER, SFX_SHOT, SFX_COUNT } SfxId;
 #ifndef SOUND_MANAGER_H
 #define SOUND_MANAGER_H
-
 
 #include "raylib/raylib.h"
 #include <stdbool.h>
 
-#define VOICES 4
+#define VOICES 4 // copies of each sound, lets one sfx overlap itself
 
+/// @brief ids of the sound effects
 typedef enum SfxId
 {
-    SFX_EXPLOSION,
-    SFX_GAMEOVER,
-    SFX_SHOT,
-    SFX_COUNT
+    SFX_EXPLOSION, // explosion
+    SFX_GAMEOVER,  // game over
+    SFX_SHOT,      // shot
+    SFX_COUNT      // number of sfx, keep last
 } SfxId;
+
+/// @brief ids of the music tracks
 typedef enum MusicId
 {
-    MUSIC_GAME,
-    MUSIC_MENU,
-    MUSIC_COUNT
+    MUSIC_GAME, // in-game music
+    MUSIC_MENU, // menu music
+    MUSIC_COUNT // number of tracks, keep last
 } MusicId;
 
+/// @brief a sound effect with several voices so it can overlap itself
 typedef struct SfxBank
 {
-    Sound source;
-    Sound voices[VOICES]; 
-    int next;
+    Sound source;         // original sound
+    Sound voices[VOICES]; // aliases of the source, played in turn
+    int next;             // index of the next voice to play
 } SfxBank;
 
+/// @brief all the audio data
 typedef struct AudioState
 {
-    SfxBank banks[SFX_COUNT];
-    Music tracks[MUSIC_COUNT];
-    int current; // MusicId, or -1 when nothing plays
-    bool ready;
+    SfxBank banks[SFX_COUNT];  // sound effects
+    Music tracks[MUSIC_COUNT]; // music tracks
+    int current;               // MusicId playing, or -1 when nothing plays
+    bool ready;                // true once the audio is initialized
 } AudioState;
 
 static AudioState g_audio;
@@ -50,43 +53,24 @@ static const char *MUSIC_FILES[MUSIC_COUNT] = {
     "./resources/sounds/music/MenuMusic.mp3",
 };
 
-void InitAudio(void);    
-void ShutdownAudio(void); 
-void UpdateAudio(void);   
+/// @brief opens the audio device and loads all sounds and music
+void InitAudio(void);
+
+/// @brief unloads all sounds and music and closes the audio device
+void ShutdownAudio(void);
+
+/// @brief updates the music stream, call every frame
+void UpdateAudio(void);
+
+/// @brief plays a sound effect
+/// @param id sound effect to play
 void PlaySfx(SfxId id);
-void PlayMusic(MusicId id); 
+
+/// @brief plays a music track, replacing the current one
+/// @param id track to play
+void PlayMusic(MusicId id);
+
+/// @brief stops the current music
 void StopMusic(void);
 
 #endif
-
-// #ifndef AUDIO_H
-// #define AUDIO_H
-
-// typedef struct SfxBank
-// {
-//     Sound  source;
-//     Sound *voices;
-//     int    next;
-// } SfxBank;
-
-// struct Audio
-// {
-//     SfxBank banks[SFX_COUNT];
-//     Music   tracks[MUSIC_COUNT];
-//     int     current;             
-// };
-
-// typedef enum SfxId { SFX_EXPLOSION, SFX_GAMEOVER, SFX_SHOT, SFX_COUNT } SfxId;
-// typedef enum MusicId { MUSIC_GAME, MUSIC_MENU, MUSIC_COUNT } MusicId;
-
-// typedef struct Audio Audio;
-
-// Audio *AudioCreate(void);
-// void   AudioDestroy(Audio *a);
-// void   AudioUpdate(Audio *a);
-// void   AudioPlaySfx(Audio *a, SfxId id);
-// void   AudioPlayMusic(Audio *a, MusicId id);
-// void   AudioStopMusic(Audio *a);
-
-// #endif
-#pragma endregion

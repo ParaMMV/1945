@@ -11,6 +11,16 @@
 #include "helpers/SoundManager.h"
 #include "entities/explosion.h"
 
+#define ENEMY_SIZE  (Vector2){31, 31} //Size of enemy Srite
+#define ENEMY_SPEED 80.f   //Enemy movement speed
+
+#define ENEMY_SHOOTOFFSET_SCALE 0.3f 
+#define ENEMY_NXTSHOT_TIME 2    //Time until next shot
+
+#define ENEMY_ATLAS_SPACING 2   //spacing used to skip the border inbetween the Atlas Frames
+#define ENEMY_ANIMATION_FRAMES 3 //number of frames in the anim
+#define ENEMY_ANIMATION_FPS 16  //anim speed
+
 /// @brief enemy that moves down the screen and shoots
 typedef struct Enemy
 {
@@ -22,7 +32,7 @@ typedef struct Enemy
     const Atlas *atlas;     // atlas used for sprites
     Animator anim;          // sprite animation
 
-    float bulletTimer;      // time since last shot
+    float bulletTimer;      // timer used to count when to shoot
     bool isDead;            // true while the explosion plays
 
 } Enemy;

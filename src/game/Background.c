@@ -4,17 +4,12 @@ void InitBackground(Background *bg, const Atlas *atlas)
 {
     bg->atlas = atlas;
     bg->tile = atlas->regions[SPRITE_WATER];
-    bg->tileSize = (Vector2){30,30};
-    bg->scrollSpeed = 60.f;
+    bg->tileSize = BACKGROUND_WATERTILE_SIZE;
+    bg->scrollSpeed = BACKGROUND_SCROLLSPEED;
     bg->offset = 0.f;
 
     aiv_list_init(&bg->islands);
-    bg->islandScale = 1.f;
-    bg->islandSpeedFactor = 1.f;
-    bg->spawnTimer = 0.f;
-    bg->spawnInterval = 3.f;
-
-    SetIslands(bg, 2.0f, 1.0f, 3.0f);
+    SetIslands(bg, ISLAND_SCALE, ISLAND_SPEEDMULT, ISLAND_SPAWNINTERVAL);
 }
 
 void SetIslands(Background *bg, float scale, float speedFactor, float spawnInterval)
@@ -40,9 +35,9 @@ static void SpawnIsland(Background *bg)
     int maxX = SCREEN_WIDTH - 63;
     if (maxX < 0)
         maxX = 0;
-    Vector2 pos = {(float)GetRandomValue(0, maxX), -63};
+    Vector2 pos = {(float)GetRandomValue(0, maxX), -ISLAND_TILES_SIZE.y};
 
-    GameObjectInit(go, pos, (Vector2){63, 63});
+    GameObjectInit(go, pos, ISLAND_TILES_SIZE);
     GameObjectSetSprite(go, bg->atlas, id);
     aiv_list_add(&bg->islands, go);
 }
@@ -69,7 +64,7 @@ void UpdateBackground(Background *bg, float delta)
 
         aiv_list_node_t *next = n->next; // save before a possible removal
         if (go->position.y > SCREEN_HEIGHT)
-            free(aiv_list_remove_after(&bg->islands, prev)); // prev stays the same
+            free(aiv_list_remove_after(&bg->islands, prev));
         else
             prev = n;
         n = next;

@@ -12,6 +12,7 @@ void InitGame(Game *game) // once, after InitWindow
 
 void StartRun(Game *game)
 {
+    //i unload all the resources before a new run
     UnloadBackground(&game->background); // frees the island list (safe on a zeroed one)
 
     DestroyBulletPool(&game->playerBulletPool);
@@ -19,7 +20,6 @@ void StartRun(Game *game)
     DestroyEnemyPool(&game->enemyPool);
 
     game->state = STATE_PLAYING;
-    // AudioPlayMusic(game->audio, MUSIC_GAME);
     PlayMusic(MUSIC_MENU);
 
     InitPlayer(&game->player, &game->atlas);
@@ -39,7 +39,7 @@ void UpdatePlaying(Game *game, float delta)
     UpdateEnemyPool(&game->enemyPool, &game->enemyBulletPool, delta);
     UpdateBulletPool(&game->playerBulletPool, delta);
     UpdateBulletPool(&game->enemyBulletPool, delta);
-    // AudioUpdate(game->audio);
+
     UpdateAudio();
 
     HandleCollisions(&game->player, &game->enemyPool, &game->playerBulletPool,&game->enemyBulletPool);
@@ -76,6 +76,12 @@ void DrawGame(Game *game)
     DrawBulletPool(&game->enemyBulletPool);
 
     DrawHud(&game->hud, &game->player);
+
+    if (game->state == STATE_GAME_OVER)
+    {
+        DrawText("GAME OVER", SCREEN_WIDTH * 0.5f - MeasureText("GAME OVER", 40) * 0.5f, SCREEN_HEIGHT * 0.5f - HUD_HEIGHT, 40, RED);
+        DrawText("Press enter to restart :)", SCREEN_WIDTH * 0.5f - MeasureText("Press enter to restart :)", 20) * 0.5f, SCREEN_HEIGHT * 0.5f + 50 - HUD_HEIGHT, 20, RED);
+    }
 }
 
 void UnloadGame(Game *game)
@@ -86,17 +92,14 @@ void UnloadGame(Game *game)
     DestroyBulletPool(&game->enemyBulletPool);
     DestroyEnemyPool(&game->enemyPool);
 
-    // AudioDestroy(game->audio);
-    // game->audio = NULL;
     ShutdownAudio();
 }
 
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Shooter");
-    ChangeDirectory(GetApplicationDirectory());
-    printf("%s", GetApplicationDirectory());
-    SetTargetFPS(GetMonitorRefreshRate(0));
+    ChangeDirectory(GetApplicationDirectory()); //used to get the active directory
+    SetTargetFPS(GetMonitorRefreshRate(0)); //adapts the window screen to use the monitor refresh rate
 
     Game game = {0};
 
@@ -113,7 +116,7 @@ int main(void)
         EndDrawing();
     }
 
-    UnloadGame(&game);
+    UnloadGame(&game); //unloads all the loaded resources
 
     CloseWindow();
 
